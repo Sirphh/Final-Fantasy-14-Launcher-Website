@@ -1,0 +1,126 @@
+{
+  "home-gpui-dark": {
+    "width": 2560,
+    "height": 1200,
+    "widths": [
+      720,
+      1080,
+      1440,
+      2560
+    ]
+  },
+  "home-gpui-light": {
+    "width": 2560,
+    "height": 1200,
+    "widths": [
+      720,
+      1080,
+      1440,
+      2560
+    ]
+  },
+  "home-qt-dark": {
+    "width": 2560,
+    "height": 1200,
+    "widths": [
+      720,
+      1080,
+      1440,
+      2560
+    ]
+  },
+  "home-qt-light": {
+    "width": 2560,
+    "height": 1200,
+    "widths": [
+      720,
+      1080,
+      1440,
+      2560
+    ]
+  },
+  "settings-appearance-dark": {
+    "width": 1552,
+    "height": 816,
+    "widths": [
+      720,
+      1080,
+      1552
+    ]
+  },
+  "settings-appearance-light": {
+    "width": 1552,
+    "height": 816,
+    "widths": [
+      720,
+      1080,
+      1552
+    ]
+  },
+  "settings-play-dark": {
+    "width": 1552,
+    "height": 952,
+    "widths": [
+      720,
+      1080,
+      1552
+    ]
+  },
+  "settings-play-light": {
+    "width": 1552,
+    "height": 952,
+    "widths": [
+      720,
+      1080,
+      1552
+    ]
+  },
+  "settings-updates-dark": {
+    "width": 1552,
+    "height": 1232,
+    "widths": [
+      720,
+      1080,
+      1552
+    ]
+  },
+  "settings-updates-light": {
+    "width": 1552,
+    "height": 1232,
+    "widths": [
+      720,
+      1080,
+      1552
+    ]
+  },
+  "setup-account": {
+    "width": 1800,
+    "height": 1000,
+    "widths": [
+      720,
+      1080,
+      1440,
+      1800
+    ]
+  },
+  "setup-launcher": {
+    "width": 1800,
+    "height": 1160,
+    "widths": [
+      720,
+      1080,
+      1440,
+      1800
+    ]
+  },
+  "setup-review": {
+    "width": 1800,
+    "height": 1000,
+    "widths": [
+      720,
+      1080,
+      1440,
+      1800
+    ]
+  }
+}

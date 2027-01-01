@@ -1,0 +1,871 @@
+/* The home page. Sizes follow the design reference, enlarged by 1.5. */
+
+.hero,
+.page-head {
+  position: relative;
+  overflow: clip;
+  border-bottom: 1px solid var(--hero-line);
+  background: linear-gradient(var(--hero-top), var(--hero-middle) 50%, var(--hero-bottom));
+}
+
+.hero .frame {
+  position: relative;
+  min-height: 344px;
+  padding: 44px var(--gutter) 0 91.5px;
+}
+
+.hero h1 {
+  margin-top: 1px;
+  font-size: 4.65rem;
+  line-height: 1;
+}
+
+.hero .lead {
+  max-width: 520px;
+  margin-top: 12px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 23px;
+  margin-top: 22px;
+}
+
+.actions .repo {
+  gap: 9px;
+  padding: 0 20px;
+}
+
+.actions .repo .icon:first-child {
+  font-size: 1.35rem;
+}
+
+.main-file {
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 20px;
+}
+
+.hero-art {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 1146px;
+  height: 345px;
+  margin-left: -573px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.only-dark .crystal {
+  filter: drop-shadow(0 0 7px #a583e640);
+}
+
+.only-light .crystal {
+  filter: drop-shadow(0 0 3px #ffffff99);
+}
+
+/* App preview */
+
+.preview .frame {
+  padding: 17px var(--gutter) 0 91.5px;
+}
+
+.preview-head {
+  display: flex;
+  align-items: end;
+  gap: 24px 52px;
+}
+
+.preview-head h2 {
+  font-size: 1.925rem;
+  line-height: 36px;
+}
+
+.preview-head p {
+  margin-top: 7px;
+  color: var(--text);
+  font-size: 1.1125rem;
+  line-height: 24px;
+}
+
+.segmented {
+  display: flex;
+  flex: none;
+  margin-bottom: -13px;
+  border-radius: var(--radius);
+  background: var(--track);
+  box-shadow: inset 0 0 0 1px var(--track-line);
+}
+
+.segmented label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 242px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius);
+  color: var(--heading);
+  font-size: 1.194rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.segmented label:first-of-type {
+  min-width: 115px;
+}
+
+.segmented label:hover {
+  color: var(--accent);
+}
+
+.segmented label:has(:checked) {
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 700;
+}
+
+.badge {
+  padding: 0 13px;
+  border-radius: 7px;
+  background: var(--badge);
+  color: var(--badge-text);
+  font-size: 0.906rem;
+  font-weight: 500;
+  line-height: 26px;
+  white-space: nowrap;
+}
+
+.segmented :checked ~ .badge {
+  background: var(--badge-selected);
+  color: inherit;
+}
+
+.preview:has([value='gpui']:checked) [data-frontend='qt'],
+.preview:has([value='qt']:checked) [data-frontend='gpui'] {
+  display: none;
+}
+
+.frontend {
+  display: grid;
+  grid-template-columns: 695px 1fr;
+  gap: 43px;
+  margin-top: 30px;
+}
+
+.frontend .about {
+  padding-top: 24px;
+}
+
+.frontend h3 {
+  font-size: 1.4625rem;
+  line-height: 28px;
+}
+
+.frontend .about p {
+  margin-top: 12px;
+  font-size: 1.1rem;
+  line-height: 23.8px;
+}
+
+.checks {
+  margin-top: 14px;
+}
+
+.checks li {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 34.5px;
+  font-size: 1.081rem;
+  line-height: 1.3;
+}
+
+.checks .icon {
+  color: var(--accent);
+  font-size: 1.35rem;
+}
+
+/* Download panel */
+
+.download {
+  width: min(100%, 1146px);
+  margin-inline: auto;
+  padding: 35px var(--gutter) 0;
+}
+
+.panel {
+  border: 1px solid var(--panel-line);
+  border-radius: 18px;
+  background: linear-gradient(var(--panel-top), var(--panel-bottom));
+}
+
+.offer {
+  display: grid;
+  grid-template-columns: 48px 1fr 667px;
+  gap: 0 24px;
+  padding: 22px 15px 21px 29px;
+}
+
+.offer > .icon {
+  width: 48px;
+  height: 54px;
+  margin-top: 2px;
+  color: light-dark(#33286a, #ded3f6);
+}
+
+.offer h2 {
+  margin-top: 9px;
+  font-size: 1.625rem;
+  line-height: 30px;
+}
+
+.offer h2 + p {
+  margin: 12px -16px 0 0;
+  font-size: 0.97rem;
+  line-height: 21px;
+}
+
+[data-slot='summary'] {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 23px;
+}
+
+[data-slot='packages'] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 21px;
+}
+
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: center;
+  gap: 6px;
+  min-height: 103px;
+  padding: 11px 11px 9px 18px;
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: 0 2px 6px var(--shadow);
+}
+
+.card.plain {
+  background: none;
+  box-shadow: none;
+}
+
+.card > .icon {
+  color: var(--accent);
+  font-size: 2.1rem;
+}
+
+.card > div {
+  padding-left: 6px;
+}
+
+.card h3 {
+  font: 600 1.081rem/22px var(--sans);
+}
+
+.card p {
+  font-size: 0.8375rem;
+  line-height: 18px;
+}
+
+.card .size {
+  margin-top: 2px;
+  color: var(--muted);
+}
+
+.card > a {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 38px;
+  border-radius: 6px;
+  background: var(--chip);
+  color: light-dark(#4c3a92, #fff);
+}
+
+.card > a .icon {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+/* The whole card is the link. */
+.card > a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.card:has(a:hover) {
+  border-color: var(--accent);
+}
+
+.card:hover > a {
+  background: var(--chip-hover);
+}
+
+.files .notice {
+  margin-top: 16px;
+}
+
+.notes,
+.instructions {
+  margin: 0 21px 0 23px;
+  border-top: 1px solid var(--divider);
+}
+
+.notes summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 0 13px 18px;
+  color: var(--heading);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 22px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.notes summary::-webkit-details-marker {
+  display: none;
+}
+
+.notes summary:hover {
+  color: var(--accent);
+}
+
+.notes summary .icon {
+  color: var(--accent);
+}
+
+.notes[open] summary .icon {
+  rotate: 90deg;
+}
+
+.notes .prose {
+  padding: 2px 18px 24px 45px;
+  font-size: 1rem;
+  line-height: 1.45;
+  columns: 26em;
+  column-gap: 56px;
+}
+
+.notes :is(li, p) {
+  break-inside: avoid;
+}
+
+.notes :is(h3, h4, h5, h6) {
+  break-after: avoid;
+}
+
+.notes :is(h3, h4, h5, h6) {
+  font: 600 1.1rem/1.3 var(--sans);
+}
+
+.instructions {
+  display: grid;
+  grid-template-columns: 277px 1fr;
+  padding: 22px 0 24px;
+}
+
+.instructions > div {
+  padding-left: 20px;
+}
+
+.instructions h3 {
+  font: 700 1.42rem/28px var(--sans);
+}
+
+.instructions h3 + p {
+  margin-top: 5px;
+  color: var(--text);
+  font-size: 1.025rem;
+  line-height: 20px;
+}
+
+.instructions ol {
+  padding-left: 58px;
+  border-left: 1px solid var(--divider);
+  counter-reset: step;
+}
+
+.instructions li {
+  position: relative;
+  padding-left: 42px;
+  counter-increment: step;
+  font-size: 1.03rem;
+  line-height: 25px;
+}
+
+.instructions li + li {
+  margin-top: 6.5px;
+}
+
+.instructions li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  width: 25px;
+  border-radius: 50%;
+  background: light-dark(#7d62c4, #b392f5);
+  color: var(--on-primary);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Each radio button is followed by its label and its command. The labels form a row above it. */
+.install {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 4px;
+  margin: 9px 0 14px;
+}
+
+.install label {
+  padding: 0 12px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.97rem;
+  font-weight: 500;
+  line-height: 29px;
+  cursor: pointer;
+}
+
+.install label:hover {
+  background: var(--button-hover);
+  color: var(--heading);
+}
+
+.install :checked + label {
+  background: var(--chip);
+  color: var(--heading);
+}
+
+.install .command {
+  display: none;
+  order: 1;
+  flex-basis: 100%;
+  min-height: 66px;
+}
+
+.install :checked + label + .command {
+  display: flex;
+}
+
+/* Features */
+
+.features .frame {
+  padding: 30px var(--gutter) 40px 54px;
+}
+
+.features h2 {
+  display: flex;
+  align-items: center;
+  gap: 33px;
+  margin-left: -24px;
+  font-size: 2rem;
+  line-height: 36px;
+}
+
+.features h2::before,
+.features h2::after {
+  content: '';
+  flex: 1;
+  max-width: 390px;
+  height: 1px;
+  margin-top: 3px;
+  background: linear-gradient(to left, var(--button-line), transparent);
+}
+
+.features h2::before {
+  margin-left: auto;
+}
+
+.features h2::after {
+  margin-right: auto;
+  background: linear-gradient(to right, var(--button-line), transparent);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 187fr 225fr 226fr 213fr 209fr;
+  margin-top: 29px;
+}
+
+.columns li {
+  position: relative;
+  padding: 0 18px 0 24px;
+}
+
+.columns li:first-child {
+  padding-left: 0;
+}
+
+.columns li:last-child {
+  padding-right: 0;
+}
+
+.columns li + li::before {
+  content: '';
+  position: absolute;
+  inset: 57px auto 0 0;
+  width: 1px;
+  background: linear-gradient(transparent, var(--divider) 18%, var(--divider) 82%, transparent);
+}
+
+.columns .icon {
+  display: block;
+  margin-left: 34px;
+  color: var(--accent);
+  font-size: 2.75rem;
+}
+
+.columns h3 {
+  margin-top: 12px;
+  font-size: 1.075rem;
+  font-weight: 640;
+  line-height: 22px;
+}
+
+.columns p {
+  margin-top: 8px;
+  color: var(--text);
+  font-size: 0.97rem;
+  line-height: 19.8px;
+}
+
+.more {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px 36px;
+  margin-top: 34px;
+  padding-top: 26px;
+  border-top: 1px solid var(--divider);
+  font-size: 0.97rem;
+  line-height: 20px;
+}
+
+.more li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1px 12px;
+}
+
+.more .icon {
+  grid-row: span 2;
+  margin-top: 2px;
+  color: var(--accent);
+  font-size: 1.05rem;
+}
+
+.more span {
+  color: var(--muted);
+}
+
+.more code {
+  white-space: nowrap;
+}
+
+/* Smaller windows. The mobile menu starts at the same width as the last step here. */
+
+@media (max-width: 70.99em) {
+  .hero .frame,
+  .preview .frame,
+  .features .frame {
+    padding-left: var(--gutter);
+  }
+
+  .hero .lead {
+    max-width: 500px;
+  }
+
+  /* Keeps the ring, which ends at 86% of the picture, just inside the window. */
+  .hero-art {
+    --size: clamp(940px, 112vw, 1146px);
+    left: calc(100% - 16px - 0.86 * var(--size));
+    width: var(--size);
+    height: auto;
+    margin-left: 0;
+  }
+
+  .preview-head {
+    justify-content: space-between;
+    gap: 16px 24px;
+  }
+
+  .segmented {
+    margin-bottom: 0;
+  }
+
+  .frontend {
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    gap: 32px;
+    margin-top: 20px;
+  }
+
+  .frontend .about {
+    padding-top: 0;
+  }
+
+  .offer {
+    grid-template-columns: 48px minmax(0, 1fr) minmax(0, 590px);
+  }
+
+  .offer h2 + p {
+    margin-right: 0;
+  }
+
+  .features h2 {
+    margin-left: 0;
+  }
+
+  .columns {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .columns li {
+    padding: 0 14px;
+  }
+}
+
+@media (max-width: 59.99em) {
+  .frontend {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .frontend .about {
+    display: grid;
+    grid-template: auto 1fr / 1.4fr 1fr;
+    column-gap: 40px;
+  }
+
+  .checks {
+    grid-area: 1 / 2 / span 2 / auto;
+    margin-top: 0;
+  }
+
+  .offer {
+    grid-template-columns: 48px 1fr;
+    padding-right: 29px;
+  }
+
+  .files {
+    grid-column: 1 / -1;
+    margin-top: 24px;
+  }
+
+  .instructions {
+    display: block;
+  }
+
+  .instructions ol {
+    margin-top: 16px;
+    padding-left: 20px;
+    border: 0;
+  }
+
+  .columns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 32px;
+  }
+
+  .columns li {
+    flex: 0 0 33.33%;
+    padding: 0 20px;
+  }
+
+  .columns li:nth-child(4)::before {
+    display: none;
+  }
+
+  .more {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 47.99em) {
+  .hero .frame {
+    padding-top: 32px;
+    padding-bottom: 262px;
+  }
+
+  .hero h1 {
+    margin-top: 4px;
+    font-size: min(4.65rem, 16.4vw);
+  }
+
+  .hero .eyebrow {
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .hero .lead {
+    margin-top: 14px;
+    font-size: 1.15rem;
+    line-height: 1.45;
+  }
+
+  .hero .actions {
+    max-width: 440px;
+    gap: 12px;
+  }
+
+  .hero .button {
+    flex: 1 1 auto;
+  }
+
+  .hero [data-slot='download'] {
+    display: flex;
+    flex: 1 0 100%;
+  }
+
+  /* The crystal moves below the text. Its middle is at 74.9% of the picture. */
+  .hero-art {
+    --size: 840px;
+    left: calc(50% - 0.749 * var(--size));
+  }
+
+  .preview .frame {
+    padding-top: 28px;
+  }
+
+  .preview-head {
+    display: block;
+  }
+
+  .segmented {
+    margin-top: 16px;
+  }
+
+  .segmented label {
+    flex: 2 1 auto;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 12px;
+  }
+
+  .segmented label:first-of-type {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .badge {
+    padding: 0 8px;
+  }
+
+  .frontend .about {
+    display: block;
+  }
+
+  .checks {
+    margin-top: 12px;
+  }
+
+  .download {
+    padding-top: 32px;
+  }
+
+  .offer {
+    grid-template-columns: 40px 1fr;
+    column-gap: 16px;
+    padding: 18px 16px 20px;
+  }
+
+  .offer > .icon {
+    width: 40px;
+    height: 45px;
+  }
+
+  .offer h2 {
+    margin-top: 6px;
+  }
+
+  [data-slot='packages'] {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .card {
+    min-height: 92px;
+  }
+
+  .notes,
+  .instructions {
+    margin-inline: 16px;
+  }
+
+  .notes summary {
+    padding-left: 0;
+  }
+
+  .notes .prose {
+    padding: 2px 0 20px;
+  }
+
+  .instructions > div,
+  .instructions ol {
+    padding-left: 0;
+  }
+
+  .instructions li {
+    padding-left: 38px;
+  }
+
+  .features .frame {
+    padding-bottom: 32px;
+  }
+
+  .features h2 {
+    gap: 20px;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .columns li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 20px;
+    padding: 0;
+  }
+
+  .columns li::before {
+    display: none;
+  }
+
+  .columns .icon {
+    grid-row: span 2;
+    margin: 0;
+  }
+
+  .columns h3,
+  .columns p {
+    margin: 0;
+  }
+
+  .more {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}

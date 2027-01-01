@@ -1,0 +1,333 @@
+/* Guides and the error page. */
+
+.page-head .frame {
+  padding: 40px var(--gutter) 38px 91.5px;
+}
+
+.page-head h1 {
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  line-height: 1.12;
+}
+
+.page-head .eyebrow {
+  margin-bottom: 4px;
+  font-size: 1rem;
+}
+
+.page-head .eyebrow a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page-head .eyebrow a:hover {
+  text-decoration: underline;
+}
+
+.page-head .lead {
+  max-width: 640px;
+  margin-top: 10px;
+  line-height: 1.4;
+}
+
+.guide-list {
+  padding: 28px 0 64px 37px;
+}
+
+.guide-list li {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 24px;
+  border-radius: 14px;
+}
+
+.guide-list li + li {
+  border-top: 1px solid var(--divider);
+  border-radius: 0;
+}
+
+.guide-list li:hover {
+  background: var(--track);
+}
+
+.guide-list .icon:first-child {
+  color: var(--accent);
+  font-size: 2.25rem;
+}
+
+.guide-list .icon:last-child {
+  color: var(--muted);
+  font-size: 1.4rem;
+}
+
+.guide-list h2 {
+  font-size: 1.4rem;
+}
+
+.guide-list h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* The whole row is the link. */
+.guide-list h2 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+}
+
+.guide-list p {
+  margin-top: 2px;
+  color: var(--muted);
+}
+
+.guide {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 720px);
+  gap: 72px;
+  padding: 40px var(--gutter) 72px 79.5px;
+}
+
+.guide > nav {
+  align-self: start;
+  position: sticky;
+  top: 101px;
+  max-height: calc(100vh - 121px);
+  overflow: auto;
+}
+
+.guide > nav a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 7px 12px;
+  border-radius: var(--radius);
+  color: var(--text);
+  line-height: 24px;
+  text-decoration: none;
+}
+
+.guide > nav a:hover {
+  background: var(--track);
+}
+
+.guide > nav .icon {
+  color: var(--accent);
+  font-size: 1.2rem;
+}
+
+.guide > nav a[aria-current] {
+  background: var(--track);
+  color: var(--heading);
+  font-weight: 600;
+}
+
+.guide > nav ul ul {
+  margin: 4px 0 10px 21px;
+  border-left: 1px solid var(--divider);
+}
+
+.guide > nav ul ul a {
+  padding: 3px 10px 3px 16px;
+  color: var(--muted);
+  font-size: 0.97rem;
+  line-height: 21px;
+}
+
+.guide section + section {
+  margin-top: 40px;
+}
+
+.guide h2 {
+  font-size: 1.65rem;
+}
+
+.guide h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.guide h2 a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+}
+
+.guide h3 {
+  font: 600 1.1rem/1.3 var(--sans);
+}
+
+.guide dt {
+  margin-top: 12px;
+  color: var(--heading);
+  font-weight: 600;
+}
+
+.guide dd {
+  margin-top: 0;
+}
+
+.table {
+  overflow-x: auto;
+  border: 1px solid var(--panel-line);
+  border-radius: var(--radius);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+th,
+td {
+  padding: 10px 16px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  color: var(--heading);
+  font-weight: 600;
+}
+
+thead {
+  background: var(--track);
+}
+
+tr + tr,
+tbody tr {
+  border-top: 1px solid var(--panel-line);
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.prose .pager {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--divider);
+}
+
+.pager a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.pager a:hover {
+  text-decoration: underline;
+}
+
+.pager a[rel='next'] {
+  margin-left: auto;
+  text-align: right;
+}
+
+.pager small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+@media (max-width: 70.99em) {
+  .page-head .frame {
+    padding-left: var(--gutter);
+  }
+
+  .guide-list {
+    padding-left: 0;
+  }
+
+  .guide {
+    grid-template-columns: 212px minmax(0, 720px);
+    gap: 44px;
+    padding-left: var(--gutter);
+  }
+
+  .guide > nav {
+    margin-left: -12px;
+  }
+}
+
+/* Without room for a sidebar, the navigation becomes a table of contents for this guide. */
+@media (max-width: 59.99em) {
+  .guide {
+    display: block;
+    max-width: 780px;
+    margin-inline: 0;
+    padding-top: 28px;
+  }
+
+  .guide > nav {
+    position: static;
+    max-height: none;
+    margin: 0 0 32px;
+    padding: 8px;
+    border: 1px solid var(--panel-line);
+    border-radius: 14px;
+    background: linear-gradient(var(--panel-top), var(--panel-bottom));
+  }
+
+  .guide > nav > ul > li:not(:has(> [aria-current])) {
+    display: none;
+  }
+
+  .guide > nav a[aria-current] {
+    background: none;
+  }
+
+  .guide > nav ul ul {
+    margin: 0 0 4px 21px;
+    columns: 15em;
+    column-gap: 16px;
+  }
+
+  .guide > nav ul ul li {
+    break-inside: avoid;
+  }
+
+  .guide > nav ul ul a {
+    padding-block: 5px;
+  }
+}
+
+@media (max-width: 47.99em) {
+  .page-head .frame {
+    padding-top: 28px;
+    padding-bottom: 26px;
+  }
+
+  .guide-list {
+    padding-block: 12px 40px;
+  }
+
+  .guide-list li {
+    gap: 18px;
+    padding: 18px 0;
+  }
+
+  .guide-list li:hover {
+    background: none;
+  }
+
+  .guide {
+    padding-bottom: 48px;
+  }
+
+  table {
+    font-size: 0.94rem;
+  }
+
+  th,
+  td {
+    padding: 8px 9px;
+  }
+}

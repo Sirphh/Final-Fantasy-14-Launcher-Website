@@ -1,0 +1,130 @@
+/* Fonts, colors and the few sizes that several files share.
+   Colors come in pairs: light first, then dark. */
+
+@font-face {
+  font-family: 'Source Serif 4';
+  src: url('../../fonts/source-serif-4.woff2') format('woff2');
+  font-weight: 600 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('../../fonts/source-sans-3.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* System fonts with the proportions of the web fonts, so nothing moves when those arrive. */
+@font-face {
+  font-family: 'Serif while loading';
+  src: local('Times New Roman Bold'), local('Liberation Serif Bold'), local('Tinos Bold');
+  size-adjust: 112%;
+  ascent-override: 92.5%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Sans while loading';
+  src: local('Arial'), local('Liberation Sans'), local('Arimo');
+  size-adjust: 93%;
+  ascent-override: 110%;
+  descent-override: 43%;
+  line-gap-override: 0%;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --serif: 'Source Serif 4', 'Serif while loading', Georgia, serif;
+  --sans: 'Source Sans 3', 'Sans while loading', system-ui, sans-serif;
+  --mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace;
+
+  --heading: light-dark(#0b0820, #fdfbff);
+  --text: light-dark(#1c1a2a, #edeaf5);
+  --muted: light-dark(#454357, #cbc6d8);
+  --accent: light-dark(#6a4fb3, #c4a6f7);
+  --link: light-dark(#5b3fa8, #cbb2f9);
+  --eyebrow: light-dark(#2f2466, #b9a5e8);
+
+  --header: light-dark(#e7e6fb, #16151e);
+  --header-line: light-dark(#dcdaf0, #3a3844);
+  --hero-top: light-dark(#f2f1fa, #161420);
+  --hero-middle: light-dark(#f0eefb, #181622);
+  --hero-bottom: light-dark(#efecfb, #232033);
+  --hero-line: light-dark(#d3d1e9, #312f3d);
+  --page-top: light-dark(#f3f4fd, #181724);
+  --page-bottom: light-dark(#f4f5fe, #15151e);
+  --footer: light-dark(#f1f1fc, #171723);
+  --footer-line: light-dark(#d1d0e5, #41414c);
+
+  --panel-top: light-dark(#eae9f9, #282536);
+  --panel-bottom: light-dark(#eeeffa, #242131);
+  --panel-line: light-dark(#d6d5e7, #383642);
+  --card: light-dark(#f8f7fe, #312c3e);
+  --card-line: light-dark(#dbd9ea, #544f61);
+  --divider: light-dark(#d5d4e6, #403d4e);
+  --column-line: light-dark(#dcdcec, #2b2937);
+
+  --primary: light-dark(#795cc0, #b392f5);
+  --primary-hover: light-dark(#6a4db2, #c3a8f9);
+  --on-primary: light-dark(#fff, #0f0630);
+  --button-line: light-dark(#6f6c86, #a7a3b6);
+  --button-hover: light-dark(#e4e0f7, #302b41);
+  --track: light-dark(#e3e2f6, #2b2839);
+  --track-line: light-dark(#d2d0ea, #3f3b4d);
+  --badge: light-dark(#cdc6f0, #3a3450);
+  --badge-text: light-dark(#4c3f7c, #cfc2ea);
+  --badge-selected: light-dark(#6b51ad, #9f81dd);
+  --chip: light-dark(#e2ddf7, #554c6d);
+  --chip-hover: light-dark(#cfc6f1, #6c608a);
+  --code: light-dark(#e6e4f6, #1b1926);
+  --frame-line: light-dark(#b1b1c0, #53515d);
+  --shadow: light-dark(#5a4f8a26, #0000);
+
+  --radius: 9px;
+  --gutter: 30px;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* Pictures and icons that belong to one theme. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) .only-dark {
+    display: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .only-light {
+    display: none;
+  }
+}
+
+:root[data-theme='light'] .only-dark,
+:root[data-theme='dark'] .only-light {
+  display: none;
+}
+
+.logo-left {
+  fill: light-dark(#2f2360, #cdb4fb);
+}
+
+.logo-right {
+  fill: light-dark(#8f7bd8, #b08ff0);
+}
+
+.logo-star-left {
+  fill: light-dark(#7a68b4, var(--header));
+}
+
+.logo-star-right {
+  fill: light-dark(#fff, var(--header));
+}

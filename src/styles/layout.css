@@ -1,0 +1,284 @@
+/* Header, navigation and footer. */
+
+.site-header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  border-bottom: 1px solid var(--header-line);
+  background: var(--header);
+}
+
+.site-header .frame {
+  display: flex;
+  height: 68px;
+  padding-left: 91.5px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--heading);
+  font: 600 1.66rem/1 var(--serif);
+  text-decoration: none;
+}
+
+.logo {
+  width: 22.5px;
+  height: 45px;
+}
+
+#menu {
+  margin-left: auto;
+}
+
+#menu ul {
+  display: flex;
+  gap: 38px;
+}
+
+#menu a {
+  position: relative;
+  display: block;
+  padding: 19px 7px 13px;
+  color: var(--heading);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 22px;
+  text-decoration: none;
+}
+
+#menu a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  border-radius: 2px;
+}
+
+#menu a .icon {
+  margin-left: 7px;
+  font-size: 0.86em;
+}
+
+#menu a:hover::after {
+  background: var(--card-line);
+}
+
+#menu a[aria-current]::after {
+  background: var(--accent);
+}
+
+.theme-toggle,
+.menu-button {
+  display: none;
+  place-items: center;
+  align-self: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--heading);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.js .theme-toggle {
+  display: grid;
+}
+
+.theme-toggle {
+  margin-left: 8px;
+}
+
+.theme-toggle .icon {
+  display: block;
+}
+
+.theme-toggle:hover,
+.menu-button:hover {
+  background: var(--button-hover);
+}
+
+/* From 48em up the menu is a plain row of links. Below that it is a popover. */
+@media (min-width: 48em) {
+  #menu {
+    display: block;
+    position: static;
+    width: auto;
+    height: auto;
+    margin-block: 0;
+    margin-right: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: none;
+    color: inherit;
+  }
+}
+
+@media (max-width: 47.99em) {
+  .menu-button {
+    display: grid;
+    margin-left: 10px;
+  }
+
+  .theme-toggle,
+  html:not(.js) .menu-button {
+    margin-left: auto;
+  }
+
+  #menu {
+    position: fixed;
+    inset: 69px 0 auto;
+    width: auto;
+    max-width: none;
+    max-height: calc(100dvh - 69px);
+    margin: 0;
+    padding: 8px var(--gutter) 16px;
+    overflow: auto;
+    border: 0;
+    border-bottom: 1px solid var(--header-line);
+    background: var(--header);
+    color: inherit;
+    box-shadow: 0 12px 24px light-dark(#5a4f8a26, #00000059);
+  }
+
+  #menu ul {
+    display: block;
+  }
+
+  #menu a {
+    padding: 12px 0 12px 14px;
+    border-bottom: 1px solid var(--divider);
+  }
+
+  #menu li:last-child a {
+    border: 0;
+  }
+
+  #menu a::after {
+    inset: 12px auto 12px 0;
+    width: 3px;
+    height: auto;
+  }
+
+  .menu-button .icon:last-child,
+  body:has(#menu:popover-open) .menu-button .icon:first-child {
+    display: none;
+  }
+
+  body:has(#menu:popover-open) .menu-button .icon:last-child {
+    display: block;
+  }
+}
+
+.site-footer {
+  border-top: 1px solid var(--footer-line);
+  background: var(--footer);
+}
+
+.site-footer .frame {
+  display: grid;
+  grid-template-columns: 355px 1fr;
+  align-items: start;
+  padding: 20px var(--gutter) 28px 81px;
+}
+
+.site-footer .brand {
+  align-self: start;
+  justify-self: start;
+  gap: 18px;
+  font-size: 1.35rem;
+}
+
+.site-footer .logo {
+  width: 19.5px;
+  height: 39px;
+}
+
+.legal {
+  position: relative;
+  padding: 8px 0 0 42px;
+  font-size: 0.945rem;
+  line-height: 24px;
+}
+
+.legal::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 1px;
+  height: 27px;
+  background: var(--button-line);
+  opacity: 0.6;
+}
+
+.legal ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+  margin-top: 10px;
+}
+
+.credit {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 20px;
+}
+
+.credit a {
+  color: inherit;
+}
+
+@media (max-width: 70.99em) {
+  .site-header .frame,
+  .site-footer .frame {
+    padding-left: var(--gutter);
+  }
+
+  #menu ul {
+    gap: clamp(8px, 2.4vw, 30px);
+  }
+
+  #menu a {
+    font-size: 1.06rem;
+  }
+
+  .site-header .brand {
+    gap: 12px;
+    font-size: 1.55rem;
+  }
+
+  .site-footer .frame {
+    grid-template-columns: 27% 1fr;
+  }
+}
+
+@media (max-width: 47.99em) {
+  :root {
+    --gutter: 20px;
+  }
+
+  #menu a {
+    font-size: 1.125rem;
+  }
+
+  .site-footer .frame {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .legal {
+    padding-left: 0;
+  }
+
+  .legal::before {
+    display: none;
+  }
+}
+
