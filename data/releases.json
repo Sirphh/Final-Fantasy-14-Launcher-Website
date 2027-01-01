@@ -1,0 +1,118 @@
+{
+  "release": {
+    "version": "1.0.1",
+    "date": "2027-01-01",
+    "url": "https://github.com/Sirphh/Final-Fantasy-14-Launcher/releases/tag/v1.0.1",
+    "assets": [
+      {
+        "name": "Aethergate-1.0.1-windows-x86_64.exe",
+        "size": 21150208,
+        "url": "https://github.com/Sirphh/Final-Fantasy-14-Launcher/releases/download/v1.0.1/Aethergate-1.0.1-windows-x86_64.exe",
+        "sha256": "e7efd3cf92657751d2ae5a310686e4085cbf884f932217a98f396796e389e330"
+      },
+      {
+        "name": "Aethergate-1.0.1-x86_64.AppImage",
+        "size": 41417208,
+        "url": "https://github.com/Sirphh/Final-Fantasy-14-Launcher/releases/download/v1.0.1/Aethergate-1.0.1-x86_64.AppImage",
+        "sha256": "87e021478787adb5aa855e1eb07ab4a5a4a1005dd4f770b44b8806208c54379c"
+      },
+      {
+        "name": "SHA256SUMS",
+        "size": 392,
+        "url": "https://github.com/Sirphh/Final-Fantasy-14-Launcher/releases/download/v1.0.1/SHA256SUMS",
+        "sha256": "fb2df41d10c18d98841707b8cd6aebba77b492e6d3b101db44964b2dbe8e049c"
+      },
+      {
+        "name": "aethergate-1.0.1-1.x86_64.rpm",
+        "size": 13525584,
+        "url": "https://github.com/Sirphh/Final-Fantasy-14-Launcher/releases/download/v1.0.1/aethergate-1.0.1-1.x86_64.rpm",
+        "sha256": "87c1567a6df771f7ac42a43772f5f1c72fde677f62e3ef1add620d185d28edbd"
+      },
+      {
+        "name": "aethergate_1.0.1-1_amd64.deb",
+        "size": 12852636,
+        "url": "https://github.com/Sirphh/Final-Fantasy-14-Launcher/releases/download/v1.0.1/aethergate_1.0.1-1_amd64.deb",
+        "sha256": "2fcf93b1d1cefbb44609d63b2a193b5e8a8693fc714ab81096170530e2776c2d"
+      }
+    ]
+  },
+  "history": [
+    {
+      "version": "1.0.1",
+      "date": "2027-01-01",
+      "url": "https://github.com/Sirphh/Final-Fantasy-14-Launcher/releases/tag/v1.0.1",
+      "isPrerelease": false,
+      "notes": "## [1.0.1] - 2027-01-01\n\nAethergate 1.0.1 is smaller, uses less memory and fixes security and reliability problems. Your settings carry over.\n\n**If you use integrated sign-in on Linux:** some fixes are in the companion, which Aethergate doesn't include. Build it again from this version and choose its publish folder in the setup wizard. Your current companion keeps working without them.\n\n### Added\n\n- **Cancel** stops a game update. A patch that is already being installed finishes first. This needs a new companion.\n- **Cancel download** stops a launcher update, and an interrupted download continues where it stopped.\n- A dot next to **Settings** in the standard interface shows that a new version is waiting.\n\n### Changed\n\n- The AppImage is about 41 MB instead of 56 MB, and the DEB and RPM are about 40% smaller.\n- Aethergate uses less memory, and downloads about 0.3 MB instead of 2.9 MB at most starts.\n- News no longer needs `curl` on Linux.\n\n### Fixed\n\n- Slow launcher downloads no longer fail after 15 minutes.\n- The standard interface opens on systems without its usual fonts.\n- A new companion exits after a game update, and updates recover after a full disk.\n- A failed refresh no longer empties events and patch notes.\n- Saving settings keeps a link to a file in another folder.\n- The Qt interface checks a chosen program before saving it, and matches the standard interface in more places.\n\n### Security\n\n- The Qt interface accepts a chosen file only from the desktop portal. Before, another program could have answered in its place.\n- Signing out removes the password from every place where XIVLauncher.Core keeps it. This needs a new companion.\n- A new companion no longer shows the secret of its downloader to other local users.\n- Folders that the launcher creates are private to you.\n\n**Full changelog:** [v1.0.0...v1.0.1](https://github.com/Sirphh/Final-Fantasy-14-Launcher/compare/v1.0.0...v1.0.1)\n\n### Downloads\n\n- **Linux:** `Aethergate-1.0.1-x86_64.AppImage`, `aethergate_1.0.1-1_amd64.deb`, `aethergate-1.0.1-1.x86_64.rpm`. Each package contains the standard interface and the experimental Qt interface.\n- **Windows:** `Aethergate-1.0.1-windows-x86_64.exe`\n\nVerify downloads against `SHA256SUMS`."
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-31",
+      "url": "https://github.com/Sirphh/Final-Fantasy-14-Launcher/releases/tag/v1.0.0",
+      "isPrerelease": false,
+      "notes": "## [1.0.0] - 2026-12-31\n\nAethergate 1.0.0 has a new look, an adjustable interface size and a way to sign out. On Linux it also comes with a second, experimental interface built with Qt. Your settings carry over, and Aethergate opens in the standard interface until you choose the other one.\n\n### Added\n\n- **Interface size.** Shrink everything down to 70% with a sliding bar in **Settings → Appearance**.\n- **Sign out.** Choose **Sign out…** in the account menu to change accounts, and **Stay signed in** to save the new login. Both need integrated sign-in on Linux and a companion built from this version. Update it in the setup wizard. With an older companion, Aethergate asks for your account each time, but the saved password stays.\n- **Qt interface (experimental, Linux only).** Choose it under **Settings → Appearance → Interface**. It has the same pages and uses the same settings and login. The AppImage includes Qt, and the DEB and RPM install it from your distribution. If it can't start, Aethergate opens the standard interface. It has started the game through native Steam, but not every kind of account and launcher has been tried with it. If something goes wrong, switch back in the same place.\n- **Session log.** The Qt interface has an **Activity** page under **Settings → General**.\n\n### Changed\n\n- **Home** shows the expansion artwork across the window, with Play, the newest headlines and current events on top. It adapts to wide, half-screen and small windows.\n- **All pages** share one header with the artwork behind it.\n- **News** shows stories as a grid of cards, and **Settings** is arranged in slim columns.\n- The AppImage is about 56 MB instead of 18 MB, because it contains Qt.\n\n### Fixed\n\n- Two open launchers can no longer start the game twice or overwrite each other's settings.\n- The setup wizard accepts companions built as documented and can update an installed one.\n- Closing the window on X11 no longer risks a crash.\n- An empty or relative `XDG_CONFIG_HOME` no longer changes where settings are stored.\n- Long text in the setup wizard and in tooltips stays inside its box.\n\n### Security\n\n- Update `serde_json`, `zbus` and `zvariant` to versions with published security fixes.\n\n**Full changelog:** [v0.5.0...v1.0.0](https://github.com/Sirphh/Final-Fantasy-14-Launcher/compare/v0.5.0...v1.0.0)\n\n### Downloads\n\n- **Linux:** `Aethergate-1.0.0-x86_64.AppImage`, `aethergate_1.0.0-1_amd64.deb`, `aethergate-1.0.0-1.x86_64.rpm`. Each package contains the standard interface and the experimental Qt interface.\n- **Windows:** `Aethergate-1.0.0-windows-x86_64.exe`\n\nVerify downloads against `SHA256SUMS`."
+    },
+    {
+      "version": "0.6.0-beta.1",
+      "date": "2026-12-31",
+      "url": "https://github.com/Sirphh/Final-Fantasy-14-Launcher/releases/tag/v0.6.0-beta.1",
+      "isPrerelease": true,
+      "notes": "## [0.6.0-beta.1] - 2026-12-31\n\nAethergate has a new look, an adjustable interface size and a way to sign out. On Linux it also comes with a second, experimental interface built with Qt.\n\n**This is a test release.** Signing in, patching and starting the game have not been tried with a real account in the Qt interface yet. If something goes wrong there, switch back under **Settings → Appearance → Interface**.\n\n### Added\n\n- **Interface size.** Shrink everything down to 70% with a sliding bar in **Settings → Appearance**.\n- **Sign out.** Choose **Sign out…** in the account menu to change accounts, and **Stay signed in** to save the new login. Both need integrated sign-in on Linux and a companion built from this version. Update it in the setup wizard. With an older companion, Aethergate asks for your account each time, but the saved password stays.\n- **Qt interface (experimental, Linux only).** Choose it under **Settings → Appearance → Interface**. It has the same pages and uses the same settings and login. The AppImage includes Qt, and the DEB and RPM install it from your distribution. If it can't start, Aethergate opens the standard interface.\n- **Session log.** The Qt interface has an **Activity** page under **Settings → General**.\n\n### Changed\n\n- **Home** shows the expansion artwork across the window, with Play, the newest headlines and current events on top. It adapts to wide, half-screen and small windows.\n- **All pages** share one header with the artwork behind it.\n- **News** shows stories as a grid of cards, and **Settings** is arranged in slim columns.\n- The AppImage is about 56 MB instead of 18 MB, because it contains Qt.\n\n### Fixed\n\n- Two open launchers can no longer start the game twice or overwrite each other's settings.\n- The setup wizard accepts companions built as documented and can update an installed one.\n- Closing the window on X11 no longer risks a crash.\n- An empty or relative `XDG_CONFIG_HOME` no longer changes where settings are stored.\n- Long text in the setup wizard and in tooltips stays inside its box.\n\n### Security\n\n- Update `serde_json`, `zbus` and `zvariant` to versions with published security fixes.\n\n**Full changelog:** [v0.5.0...v0.6.0-beta.1](https://github.com/Sirphh/Final-Fantasy-14-Launcher/compare/v0.5.0...v0.6.0-beta.1)\n\n### Downloads\n\n- **Linux:** `Aethergate-0.6.0-beta.1-x86_64.AppImage`, `aethergate_0.6.0-beta.1-1_amd64.deb`, `aethergate-0.6.0-beta.1-1.x86_64.rpm`. Each package contains the standard interface and the experimental Qt interface.\n- **Windows:** `Aethergate-0.6.0-beta.1-windows-x86_64.exe`\n\nVerify downloads against `SHA256SUMS`."
+    },
+    {
+      "version": "0.5.0",
+      "date": "2026-12-27",
+      "url": "https://github.com/Sirphh/Final-Fantasy-14-Launcher/releases/tag/v0.5.0",
+      "isPrerelease": false,
+      "notes": "## [0.5.0] - 2026-12-27\n\n**Windows x64** is now available alongside the Linux packages. Download the standalone `.exe`, then choose your account edition in Setup. Windows uses your installed launcher for sign-in, MFA and patching. The executable is unsigned. Verify it against `SHA256SUMS` before running it.\n\nIf Windows reports a missing `VCRUNTIME140.dll`, install the [Microsoft Visual C++ x64 Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe).\n\nEvery release now builds and verifies the Windows executable and Linux packages from the same commit.\n\n### Added\n\n- Add a native Windows x64 launcher for Steam, Square Enix and XIVLauncher\n\n**Full changelog:** [v0.4.0...v0.5.0](https://github.com/Sirphh/Final-Fantasy-14-Launcher/compare/v0.4.0...v0.5.0)"
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-12-26",
+      "url": "https://github.com/Sirphh/Final-Fantasy-14-Launcher/releases/tag/v0.4.0",
+      "isPrerelease": false,
+      "notes": "## [0.4.0] - 2026-12-26\n\nHome now puts Play, sign-in and patch progress beside an expansion carousel and Lodestone headlines. Use the top bar to open News or Patch Notes, including saved entries when offline. On Wayland, you can drag the artwork to move the window and click the tabs to switch pages.\n\nChoose your Steam or Square Enix Windows edition from the account menu. Manage Game shows the detected build and runtime. Integrity Check reads the build marker and selected file headers without modifying your installation.\n\n### Added\n\n- Redesign Home with a dedicated launch panel, featured events and a Patch Notes tab\n\n### Changed\n\n- Pin one Lodestone world on Home with last-known status and direct navigation\n- Copy allowlisted launch diagnostics without modifying shortcuts or settings\n- Show Steam entry and installation checks beside Play\n- Wait for a confirmed FFXIV process after external Steam Play\n\n**Full changelog:** [v0.3.2...v0.4.0](https://github.com/Sirphh/Final-Fantasy-14-Launcher/compare/v0.3.2...v0.4.0)"
+    },
+    {
+      "version": "0.3.2",
+      "date": "2026-12-16",
+      "url": "https://github.com/Sirphh/Final-Fantasy-14-Launcher/releases/tag/v0.3.2",
+      "isPrerelease": false,
+      "notes": "## [0.3.2] - 2026-12-16\n\n### Added\n\n- Add public Lodestone character profiles\n\n### Changed\n\n- Close Aethergate on confirmed game start by default\n- Track game sessions and prevent duplicate launches\n\n**Full changelog:** [v0.3.1...v0.3.2](https://github.com/Sirphh/Final-Fantasy-14-Launcher/compare/v0.3.1...v0.3.2)"
+    },
+    {
+      "version": "0.3.1",
+      "date": "2026-12-08",
+      "url": "https://github.com/Sirphh/Final-Fantasy-14-Launcher/releases/tag/v0.3.1",
+      "isPrerelease": false,
+      "notes": "## [0.3.1] - 2026-12-08\n\n### Changed\n\n- Simplify edition selection in account setup\n- Improve release changelog generation\n\n**Full changelog:** [v0.3.0...v0.3.1](https://github.com/Sirphh/Final-Fantasy-14-Launcher/compare/v0.3.0...v0.3.1)"
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-07",
+      "url": "https://github.com/Sirphh/Final-Fantasy-14-Launcher/releases/tag/v0.3.0",
+      "isPrerelease": false,
+      "notes": "## What's new in Aethergate 0.3.0\n\n### Added\n- Guided first-run setup wizard with runtime detection, companion protocol verification, and Steam XLM bridge/hook installation.\n- In-app Aethergate update checking and SHA-256-verified AppImage downloads and replacement (plus DEB/RPM update instructions).\n- Eight launcher themes (Dark, Light, OLED Black, Deep Blue, Emerald Green, Vibrant Orange, Amethyst, and Crimson) with theme-default and custom PNG/JPEG Home artwork.\n- Automated semantic versioning, Linux package verification (AppImage, DEB, RPM), CI checks, and release publishing workflows.\n\n### Changed\n- Responsive Home controls and compact sign-in layout behavior across window sizes.\n\n### Fixed\n- Preserved buffered terminal events when integrated sign-in cancellation races with companion socket closure.\n- Eliminated a split-write `BrokenPipe` socket race condition and improved boundary test coverage for oversized companion messages.\n\n### Downloads\n\nAvailable for x86-64 Linux:\n- AppImage — portable installation.\n- DEB — Debian and Ubuntu.\n- RPM — Fedora and compatible distributions.\n- SHA256SUMS — package integrity verification.\n\n**Full changelog:** [v0.2.1...v0.3.0](https://github.com/Sirphh/Final-Fantasy-14-Launcher/compare/v0.2.1...v0.3.0)"
+    },
+    {
+      "version": "0.2.1",
+      "date": "2026-12-07",
+      "url": "https://github.com/Sirphh/Final-Fantasy-14-Launcher/releases/tag/v0.2.1",
+      "isPrerelease": false,
+      "notes": "Aethergate 0.2.1 is a security patch for integrated sign-in and artwork downloads.\n\nIf you use integrated sign-in, rebuild the XIVLauncher.Core companion for protocol version 2. Native Steam users also need the updated XLM hook. [Integrated sign-in setup](https://github.com/Sirphh/Final-Fantasy-14-Launcher/blob/v0.2.1/docs/integrated-sign-in.md)\n\nThe x86-64 Linux release includes an AppImage, a Debian and Ubuntu `.deb`, a Fedora `.rpm`, and `SHA256SUMS`.\n\n[Changes since v0.2.0](https://github.com/Sirphh/Final-Fantasy-14-Launcher/compare/v0.2.0...v0.2.1)"
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-07",
+      "url": "https://github.com/Sirphh/Final-Fantasy-14-Launcher/releases/tag/v0.2.0",
+      "isPrerelease": false,
+      "notes": "Aethergate 0.2.0 brings the cinematic launcher redesign to x86-64 Linux.\n\n- Full-height expansion artwork works offline.\n- Play, integrated sign-in, and patch progress share the left panel.\n- Open **News & updates** for Lodestone headlines, world status, and installation details.\n- Pass `--layout-drafts` to preview the classic layout and three alternatives.\n\nThe release workflow builds the AppImage, Debian and Ubuntu `.deb`, Fedora `.rpm`, and `SHA256SUMS`.\n\n[Changes since v0.1.0](https://github.com/Sirphh/Final-Fantasy-14-Launcher/compare/v0.1.0...v0.2.0)"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-12-06",
+      "url": "https://github.com/Sirphh/Final-Fantasy-14-Launcher/releases/tag/v0.1.0",
+      "isPrerelease": false,
+      "notes": "Aethergate 0.1.0 is available for x86-64 Linux.\n\n- **AppImage** for a portable download. Make the file executable before running it.\n- **DEB** for Debian and Ubuntu. Install it with `sudo apt install ./aethergate_0.1.0-1_amd64.deb`.\n- **RPM** for Fedora. Install it with `sudo dnf install ./aethergate-0.1.0-1.x86_64.rpm`.\n\nUse `SHA256SUMS` to verify your download. Aethergate starts FINAL FANTASY XIV through the external launcher you configure."
+    }
+  ]
+}

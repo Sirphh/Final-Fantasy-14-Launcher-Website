@@ -1,0 +1,260 @@
+/* The Download page. */
+
+.downloads {
+  padding-block: 32px 56px;
+}
+
+.offer {
+  display: grid;
+  grid-template-columns: 48px 1fr 667px;
+  gap: 0 24px;
+  padding: 22px 15px 21px 29px;
+}
+
+.offer > .icon {
+  width: 48px;
+  height: 54px;
+  margin-top: 2px;
+  color: light-dark(#33286a, #ded3f6);
+}
+
+.offer h2 {
+  margin-top: 9px;
+  font-size: 1.625rem;
+  line-height: 30px;
+}
+
+.offer h2 + p {
+  margin: 12px -16px 0 0;
+  font-size: 0.97rem;
+  line-height: 21px;
+}
+
+[data-slot='summary'] {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 24px;
+}
+
+[data-slot='packages'] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 21px;
+}
+
+.files .notice {
+  margin-top: 16px;
+}
+
+.instructions {
+  display: grid;
+  grid-template-columns: 277px 1fr;
+  margin: 0 21px 0 23px;
+  padding: 22px 0 24px;
+  border-top: 1px solid var(--divider);
+}
+
+.instructions > div {
+  padding-left: 20px;
+}
+
+.instructions h3 {
+  font: 700 1.42rem/28px var(--sans);
+}
+
+.instructions h3 + p {
+  margin-top: 5px;
+  color: var(--text);
+  font-size: 1.025rem;
+  line-height: 20px;
+}
+
+.instructions ol {
+  padding-left: 58px;
+  border-left: 1px solid var(--divider);
+}
+
+.instructions li {
+  font-size: 1.03rem;
+  line-height: 25px;
+}
+
+.instructions li + li {
+  margin-top: 6.5px;
+}
+
+/* Each radio button is followed by its label and its command. The labels form a row above it. */
+.install {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 4px;
+  margin: 9px 0 14px;
+}
+
+.install label {
+  padding: 0 12px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.97rem;
+  font-weight: 500;
+  line-height: 29px;
+  cursor: pointer;
+}
+
+.install label:hover {
+  background: var(--button-hover);
+  color: var(--heading);
+}
+
+.install :checked + label {
+  background: var(--chip);
+  color: var(--heading);
+}
+
+.install .command {
+  display: none;
+  order: 1;
+  flex-basis: 100%;
+  min-height: 66px;
+}
+
+.install :checked + label + .command {
+  display: flex;
+}
+
+[data-slot='compare'] .badge {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 0 9px;
+  font-size: 0.86rem;
+  line-height: 22px;
+}
+
+.file-list li + li {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--divider);
+}
+
+.file-list a {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.file-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+
+.file-list li > span {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.file-list .command {
+  flex-basis: 100%;
+}
+
+.file-list .command code span {
+  padding: 0;
+  text-indent: 0;
+}
+
+.downloads .next {
+  margin-left: 61.5px;
+  padding-top: 32px;
+  border-top: 1px solid var(--divider);
+}
+
+@media (max-width: 70.99em) {
+  .offer {
+    grid-template-columns: 48px minmax(0, 1fr) minmax(0, 590px);
+  }
+
+  .offer h2 + p {
+    margin-right: 0;
+  }
+
+  .downloads .next {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 59.99em) {
+  .offer {
+    grid-template-columns: 48px 1fr;
+    padding-right: 29px;
+  }
+
+  .files {
+    grid-column: 1 / -1;
+    margin-top: 24px;
+  }
+
+  .instructions {
+    display: block;
+  }
+
+  .instructions ol {
+    margin-top: 16px;
+    padding-left: 20px;
+    border: 0;
+  }
+}
+
+@media (max-width: 47.99em) {
+  [data-slot='compare'] .badge {
+    margin-left: 6px;
+  }
+
+  /* The label and the button share a line above the checksum. */
+  .file-list .command {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+
+  .file-list .command pre {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+
+  .downloads {
+    padding-block: 20px 40px;
+  }
+
+  .offer {
+    grid-template-columns: 40px 1fr;
+    column-gap: 16px;
+    padding: 18px 16px 20px;
+  }
+
+  .offer > .icon {
+    width: 40px;
+    height: 45px;
+  }
+
+  .offer h2 {
+    margin-top: 6px;
+  }
+
+  [data-slot='packages'] {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .instructions {
+    margin-inline: 16px;
+  }
+
+  .instructions > div,
+  .instructions ol {
+    padding-left: 0;
+  }
+
+  .instructions li {
+    padding-left: 38px;
+  }
+}

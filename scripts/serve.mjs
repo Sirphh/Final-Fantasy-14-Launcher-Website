@@ -1,6 +1,6 @@
 // A small static file server that behaves like GitHub Pages, for development and tests.
 
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import path from 'node:path';
 
@@ -28,7 +28,9 @@ export async function serve(folder, { port = 0, base = '/' } = {}) {
     try {
       if (!pathname.startsWith(base)) throw new Error('This is outside the site.');
       const file = path.join(folder, path.normalize(`/${decodeURIComponent(pathname.slice(base.length))}`));
-      await send(200, pathname.endsWith('/') ? path.join(file, 'index.html') : file);
+      if (pathname.endsWith('/')) await send(200, path.join(file, 'index.html'));
+      else if ((await stat(file)).isDirectory()) response.writeHead(301, { Location: `${pathname}/` }).end();
+      else await send(200, file);
     } catch {
       await send(404, path.join(folder, '404.html')).catch(() => response.writeHead(404).end());
     }

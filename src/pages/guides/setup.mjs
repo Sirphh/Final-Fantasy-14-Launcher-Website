@@ -1,5 +1,5 @@
 import { html } from '../../client/html.js';
-import { external } from '../../layout.mjs';
+import { external } from '../../parts.mjs';
 import { screenshot } from '../../pictures.mjs';
 import { links } from '../../site.mjs';
 

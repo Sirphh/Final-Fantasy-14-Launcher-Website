@@ -65,7 +65,6 @@
   --card: light-dark(#f8f7fe, #312c3e);
   --card-line: light-dark(#dbd9ea, #544f61);
   --divider: light-dark(#d5d4e6, #403d4e);
-  --column-line: light-dark(#dcdcec, #2b2937);
 
   --primary: light-dark(#795cc0, #b392f5);
   --primary-hover: light-dark(#6a4db2, #c3a8f9);
@@ -80,6 +79,7 @@
   --chip: light-dark(#e2ddf7, #554c6d);
   --chip-hover: light-dark(#cfc6f1, #6c608a);
   --code: light-dark(#e6e4f6, #1b1926);
+  --inline-code: light-dark(#5a4f8a1c, #b8adff1c);
   --frame-line: light-dark(#b1b1c0, #53515d);
   --shadow: light-dark(#5a4f8a26, #0000);
 

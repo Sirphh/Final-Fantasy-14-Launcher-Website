@@ -6,6 +6,26 @@ The website of [Aethergate](https://github.com/Sirphh/Final-Fantasy-14-Launcher)
 
 It is a static site. A small Node script turns the files in `src/` into HTML, CSS and a little JavaScript. There is nothing to install besides Node, and nothing here is part of the launcher's build.
 
+## Pages
+
+| Address | Source in `src/pages/` | Contents |
+| --- | --- | --- |
+| `/` | `home.mjs` | Introduction, a preview of both interfaces, and a short overview that leads to the other pages |
+| `/features/` | `features.mjs` | What the launcher can do, by topic, with screenshots |
+| `/download/` | `download.mjs` | Packages, install commands, comparison, system requirements, and files with checksums |
+| `/guides/` | `guides/` | An overview, and a page for each guide |
+| `/changelog/` | `changelog.mjs` | The notes of every launcher release |
+| Any other | `not-found.mjs` | The message for missing addresses. GitHub Pages expects it in `404.html`. |
+
+Each page is an HTML file in a folder of its own. It opens directly, can be reloaded, and shows all of its text without JavaScript. Links between pages are relative, so the site works in the folder that GitHub Pages gives it and at the root of a domain.
+
+- **To add a guide**, write a file like the others in `src/pages/guides/` and add it to a group in `guides/index.mjs`. The overview, the sidebar, and the links at the end of each guide follow.
+- **To add a page**, write a file in `src/pages/` and add it to `pages` in `scripts/build.mjs`. If it belongs in the header, add it to `navigation` in `src/site.mjs`, too.
+
+The first version of this site was a single page. Old links to its `#features` and `#download` sections lead on to the new pages. The list is `movedSections` in `src/site.mjs`.
+
+Pages fade into each other where the browser supports [view transitions between documents](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@view-transition). That takes a few lines of `src/styles/layout.css` and no JavaScript. It is off for visitors who prefer less motion.
+
 ## Develop
 
 You need [Node](https://nodejs.org/) 22 or newer.
@@ -20,33 +40,38 @@ Reload the page to see a change. `PORT=8080 npm run dev` uses another port.
 
 | Path | Contents |
 | --- | --- |
-| `src/pages/` | The text and structure of each page. `guides/index.mjs` lists the guides. |
+| `src/pages/` | The text and structure of each page |
 | `src/layout.mjs` | What every page shares: head, header, footer, and the content security policy |
+| `src/parts.mjs` | What several pages share, such as page titles and cards |
 | `src/site.mjs` | Description, links, navigation, and the address of the site |
-| `src/styles/` | Styles. `theme.css` holds the colors of both themes. |
-| `src/client/` | JavaScript for the browser. The build shares its release code. |
+| `src/styles/` | Styles. `theme.css` holds the colors of both themes, and `base.css` the shared parts. |
+| `src/client/` | JavaScript for the browser. The build uses the same code for everything about releases. |
 | `src/art.mjs`, `src/icons.mjs` | The crystal, the landscape and the icons as SVG |
 | `src/static/` | Files that are copied unchanged: fonts, screenshots, and PNG icons |
-| `data/` | The saved launcher release and the sizes of the screenshots |
+| `data/` | The saved launcher releases and the sizes of the screenshots |
 | `scripts/` | The commands on this page |
 
 ### Tests
 
-The tests check the finished pages for broken links and missing descriptions, both themes for contrast, and the site itself in a browser: navigation, themes, the frontend switch, downloads, keyboard use, narrow windows, and what happens when GitHub does not answer.
+The tests check the finished pages for broken links and missing descriptions, both themes for contrast, and the site itself in a browser: every page and the way between them, Back and Reload, old links, themes, the frontend switch, downloads, the changelog, keyboard use, narrow windows, and what happens when GitHub does not answer.
 
 The browser tests need Chrome or Chromium and are skipped without it. Set `CHROME_PATH` if the tests don't find yours.
 
 ## Launcher releases
 
-The site does not need an edit when a new launcher version comes out. The build puts the release saved in `data/release.json` into the pages. The visitor's browser then asks GitHub for the latest stable release and updates the page if that is a different one. If GitHub does not answer, the saved release stays, with a link to the releases page.
+New versions appear on their own. The build puts the releases saved in `data/releases.json` into the pages: the files of the latest one, and the notes of all of them. The visitor's browser then asks GitHub and updates the page if something has changed. The changelog asks for the list of releases, and the other pages ask for the latest stable one. If GitHub does not answer, the saved releases stay, with a link to the releases page.
 
 ```sh
-npm run release  # save the latest release to data/release.json
+npm run release  # save the releases to data/releases.json
 ```
 
-The **Deploy** workflow does the same for the site it publishes. GitHub allows 60 requests per hour, or more if you set `GITHUB_TOKEN`.
+This also compares GitHub's checksums with the `SHA256SUMS` file of the latest release and stops if they differ. The **Deploy** workflow does the same for the site it publishes. GitHub allows 60 requests per hour, or more if you set `GITHUB_TOKEN`.
 
-Packages are recognized by their file names. AppImage, DEB and RPM files appear on their own. Add any other format to `formats` in `src/client/release.js`. A name such as `Aethergate-1.2.0-gpui-x86_64.AppImage` gets a label, because `gpui`, `qt` or `qml` says that a package contains only that interface.
+**Packages** are recognized by their file names. `formats` in `src/client/release.js` lists AppImage, DEB, RPM and the Windows executable, with their texts for the Download page. Files of other kinds appear in the list of files until you add their format there. A name such as `Aethergate-1.2.0-gpui-x86_64.AppImage` gets a label, because `gpui`, `qt` or `qml` says that a package contains only that interface.
+
+**Release notes** keep their formatting. `src/client/markdown.js` renders the Markdown that they use and links to pictures instead of loading them. A section with "security" in its heading stands out, and its release gets a badge.
+
+**Guides, features and system requirements** are written by hand. Compare them with the launcher after each of its releases.
 
 ## Pictures and fonts
 
@@ -59,10 +84,12 @@ npm run images -- screenshots
 | File name | Shows |
 | --- | --- |
 | `home-gpui`, `home-qt` | The Home page of each interface |
+| `news`, `worlds` | The News and Worlds pages, cropped to what is below the header |
 | `settings-play`, `settings-appearance`, `settings-updates` | Parts of Settings |
 | `setup-account`, `setup-launcher`, `setup-review` | The setup wizard on a first run. Start the launcher with an empty `XDG_CONFIG_HOME` to see it. |
+| `theme-dark`, `theme-oled-black`, `theme-deep-blue`, `theme-emerald-green`, `theme-vibrant-orange`, `theme-crimson` | The Home page in the other themes, scaled down to a width of 1440 pixels |
 
-The first two rows need two files each: `-dark.png` in the Amethyst theme and `-light.png` in the Light theme. The wizard needs one file, such as `setup-account.png`. Check the descriptions (`alt`) in `src/pages/` afterwards.
+The first three rows need two files each: `-dark.png` in the Amethyst theme and `-light.png` in the Light theme. The others need one file, such as `setup-account.png`. Check the descriptions (`alt`) in `src/pages/` afterwards.
 
 **Icons and the picture for link previews** are drawn from the same SVG art as the site. After changing `assets/icon.svg` or `src/art.mjs`, run `npm run icons`. It needs Chrome or Chromium.
 
@@ -81,9 +108,9 @@ pyftsubset sans.ttf --output-file=src/static/fonts/source-sans-3.woff2 --flavor=
 
 ## Deploy
 
-The site is hosted on GitHub Pages. Pushing does not change what is online. To publish what is on `main`, open **Actions → Deploy** and choose **Run workflow**. It gets the latest launcher release, runs the tests, builds the site, and publishes `dist/`.
+The site is hosted on GitHub Pages. Pushing does not change what is online. To publish what is on `main`, open **Actions → Deploy** and choose **Run workflow**. It gets the launcher's releases, runs the tests, builds the site, and publishes `dist/`.
 
-Run it after a launcher release, too. Search engines and visitors who can't reach GitHub only see the release from the last deployment.
+Run it after a launcher release, too. Search engines and visitors who can't reach GitHub only see the releases from the last deployment.
 
 The workflow needs **Settings → Pages → Source** to be **GitHub Actions**. It is set here, but a fork starts without it.
 
@@ -110,7 +137,7 @@ The address is used for link previews, search engines, and the page for missing 
 
 ## Privacy
 
-The site has no cookies, analytics or accounts. The only other server it contacts is GitHub's API, for the latest release. The browser keeps that answer for ten minutes per tab, and the theme if it differs from the system's.
+The site has no cookies, analytics or accounts. The only other server it contacts is GitHub's API, for the launcher's releases. The browser keeps these answers for ten minutes per tab, and the theme if it differs from the system's.
 
 ## License
 

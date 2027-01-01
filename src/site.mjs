@@ -17,14 +17,22 @@ export const links = {
   license: `${REPO}/blob/main/LICENSE`,
   signIn: `${REPO}/blob/main/docs/integrated-sign-in.md`,
   xivlauncher: 'https://goatcorp.github.io/faq/steamdeck.html',
+  vcRedist: 'https://aka.ms/vs/17/release/vc_redist.x64.exe',
   gameInstaller: 'https://na.finalfantasyxiv.com/windows/download/',
   materials: 'https://support.na.square-enix.com/rule.php?id=5382&la=1&tag=authc',
 };
 
-/** `section` is an element on the home page. */
+/** The pages in the header, as folders below the root of the site. */
 export const navigation = [
-  { label: 'Home', path: '', section: 'top' },
-  { label: 'Features', path: '#features', section: 'features' },
-  { label: 'Download', path: '#download', section: 'download' },
+  { label: 'Home', path: '' },
+  { label: 'Features', path: 'features/' },
+  { label: 'Download', path: 'download/' },
   { label: 'Guides', path: 'guides/' },
+  { label: 'Changelog', path: 'changelog/' },
 ];
+
+/**
+ * The first version of the site was one page. Links to its sections lead to these pages now.
+ * Without JavaScript they end at the sections with these names on the home page, which link to them.
+ */
+export const movedSections = { '#features': 'features/', '#download': 'download/' };

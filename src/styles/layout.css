@@ -1,4 +1,26 @@
-/* Header, navigation and footer. */
+/* Header, navigation, footer, and the change from one page to the next. */
+
+/* Pages fade into each other while the header stays and its line moves to the new page. Browsers
+   that can't do this just open the page. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .site-header {
+    view-transition-name: header;
+  }
+
+  #menu a[aria-current]::after {
+    view-transition-name: current-page;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.18s;
+  }
+}
 
 .site-header {
   position: sticky;
@@ -46,6 +68,7 @@
   font-weight: 500;
   line-height: 22px;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 #menu a::after {
@@ -241,11 +264,13 @@
     padding-left: var(--gutter);
   }
 
+  /* From 6px beside the smallest row of links to the full 38px. */
   #menu ul {
-    gap: clamp(8px, 2.4vw, 30px);
+    gap: clamp(6px, 8.7vw - 60.8px, 38px);
   }
 
   #menu a {
+    padding-inline: 5px;
     font-size: 1.06rem;
   }
 

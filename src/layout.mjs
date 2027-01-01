@@ -2,56 +2,53 @@
 
 import { createHash } from 'node:crypto';
 import { logo } from './art.mjs';
-import { html, raw } from './client/html.js';
+import { groupCode, html, raw } from './client/html.js';
 import { fingerprint } from './client/release.js';
-import { icon, slotIcons, slots } from './client/slots.js';
+import { external, icon, slotIcons } from './client/slots.js';
 import { sprite } from './icons.mjs';
-import { links, navigation, site } from './site.mjs';
+import { links, movedSections, navigation, site } from './site.mjs';
 
 // Runs before the first paint, so a saved theme never flashes the other one.
-const early = `document.documentElement.classList.add('js');try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}`;
+const applyTheme = `document.documentElement.classList.add('js');try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}`;
 
-const policy = [
-  "default-src 'none'",
-  `script-src 'self' 'sha256-${createHash('sha256').update(early).digest('base64')}'`,
-  "style-src 'self'",
-  "img-src 'self'",
-  "font-src 'self'",
-  "manifest-src 'self'",
-  'connect-src https://api.github.com',
-  "base-uri 'none'",
-  "form-action 'none'",
-].join('; ');
+// On the home page, links to sections of the old one-page site go on to the page that has them now.
+const followMovedSections = `(()=>{const go=()=>{const page=${JSON.stringify(movedSections)}[location.hash];if(page)location.replace(page)};go();addEventListener('hashchange',go)})()`;
 
-/** Markup that depends on a release. See src/client/slots.js. */
-export const slot = (name, release, tag = 'div', attributes = '') =>
-  html`<${raw(tag)} ${raw(attributes)} data-slot="${name}">${slots[name](release)}</${raw(tag)}>`;
-
-/** A link to another site or to GitHub, marked as such. */
-export const external = (href, label) => html`<a href="${href}">${label} ${icon('external')}</a>`;
+const policy = (scripts) =>
+  [
+    "default-src 'none'",
+    `script-src 'self' ${scripts.map((script) => `'sha256-${createHash('sha256').update(script).digest('base64')}'`).join(' ')}`,
+    "style-src 'self'",
+    "img-src 'self'",
+    "font-src 'self'",
+    "manifest-src 'self'",
+    'connect-src https://api.github.com',
+    "base-uri 'none'",
+    "form-action 'none'",
+  ].join('; ');
 
 const colors = { dark: '#16151e', light: '#e7e6fb' };
 
 /**
- * @param page.path  Folder of the page below the site root, such as `guides/setup/`.
- * @param page.root  Way back to the site root. The error page sets it, because it can appear anywhere.
+ * @param page.path    Folder of the page below the site root, such as `guides/setup/`.
+ * @param page.source  What its slots show: the latest `release` or the `history` of all releases.
+ * @param page.root    Way back to the site root. The error page sets it, because it can appear anywhere.
  */
-export function layout(page, { assets, release }) {
-  const { path = '', title, description, body, isError = false } = page;
+export function layout(page, { assets, release, history }) {
+  const { path = '', title, description, body, source = 'release', isError = false } = page;
   const root = page.root ?? '../'.repeat(path.split('/').length - 1);
   const isHome = !path && !isError;
   const url = site.url + path;
-  const content = body({ root, release });
+  const data = { release, history };
+  const content = body({ root, ...data });
   const hasSlots = String(content).includes('data-slot=');
   const name = title ? `${title} · ${site.name}` : `${site.name}: Final Fantasy XIV launcher for Linux`;
+  const scripts = isHome ? [applyTheme, followMovedSections] : [applyTheme];
 
-  const menu = navigation.map(({ label, path: target, section }) => {
-    const here = isHome ? label === 'Home' : target && path.startsWith(target);
-    const href = isHome && section ? `#${section}` : root + target || './';
+  const menu = navigation.map(({ label, path: target }) => {
+    const here = target ? path.startsWith(target) : isHome;
     return html`
-      <li><a href="${href}" ${here && raw(`aria-current="${path === target ? 'page' : 'true'}"`)} ${
-        isHome && section && raw(`data-section="${section}"`)
-      }>${label}</a></li>`;
+      <li><a href="${root + target || './'}" ${here && raw(`aria-current="${path === target ? 'page' : 'true'}"`)}>${label}</a></li>`;
   });
 
   const document = html`<!doctype html>
@@ -59,7 +56,7 @@ export function layout(page, { assets, release }) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="${raw(policy)}">
+  <meta http-equiv="Content-Security-Policy" content="${raw(policy(scripts))}">
   <title>${name}</title>
   <meta name="description" content="${description}">
   ${
@@ -84,19 +81,19 @@ export function layout(page, { assets, release }) {
   <link rel="apple-touch-icon" href="${root}apple-touch-icon.png">
   <link rel="preload" href="${root}fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${root}fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
-  <script>${raw(early)}</script>
+  ${scripts.map((script) => html`<script>${raw(script)}</script>`)}
   <link rel="stylesheet" href="${root}${assets}/site.css">
   <script type="module" src="${root}${assets}/site.js"></script>
   ${hasSlots && html`<script type="module" src="${root}${assets}/update.js"></script>`}
   ${isHome && raw(`<script type="application/ld+json">${JSON.stringify(softwareData(release)).replaceAll('<', '\\u003c')}</script>`)}
 </head>
-<body ${hasSlots && html`data-release="${fingerprint(release)}"`}>
+<body ${hasSlots && html`data-source="${source}" data-fingerprint="${fingerprint(data[source])}"`}>
   <!--sprite-->
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="frame">
-      <a class="brand" href="${isHome ? '#top' : root || './'}">${logo}<span>${site.name}</span></a>
+      <a class="brand" href="${root || './'}">${logo}<span>${site.name}</span></a>
       <nav id="menu" popover aria-label="Main">
         <ul>
           ${menu}
@@ -112,7 +109,7 @@ export function layout(page, { assets, release }) {
 
   <footer class="site-footer">
     <div class="frame">
-      <a class="brand" href="${isHome ? '#top' : root || './'}">${logo}<span>${site.name}</span></a>
+      <a class="brand" href="${root || './'}">${logo}<span>${site.name}</span></a>
       <div class="legal">
         <p>Aethergate is an unofficial project and is not affiliated with Square Enix or Final Fantasy XIV.</p>
         <ul>
@@ -131,7 +128,7 @@ export function layout(page, { assets, release }) {
 </body>
 </html>
 `;
-  const text = String(document);
+  const text = groupCode(document);
   return text.replace('<!--sprite-->', () => String(sprite(text, hasSlots ? slotIcons : []))).replace(/[ \t]+$/gm, '').replace(/\n{2,}/g, '\n');
 }
 
@@ -146,7 +143,7 @@ const softwareData = (release) => ({
   operatingSystem: 'Linux',
   softwareVersion: release.version,
   datePublished: release.date,
-  downloadUrl: links.releases,
+  downloadUrl: `${site.url}download/`,
   license: links.license,
   sameAs: links.repo,
   offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },

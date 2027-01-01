@@ -1,37 +1,4 @@
-/* Guides and the error page. */
-
-.page-head .frame {
-  padding: 40px var(--gutter) 38px 91.5px;
-}
-
-.page-head h1 {
-  font-size: clamp(2.2rem, 5vw, 3.2rem);
-  line-height: 1.12;
-}
-
-.page-head .eyebrow {
-  margin-bottom: 4px;
-  font-size: 1rem;
-}
-
-.page-head .eyebrow a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.page-head .eyebrow a:hover {
-  text-decoration: underline;
-}
-
-.page-head .lead {
-  max-width: 640px;
-  margin-top: 10px;
-  line-height: 1.4;
-}
-
-.guide-list {
-  padding: 28px 0 64px 37px;
-}
+/* Guides and the changelog. */
 
 .guide-list li {
   position: relative;
@@ -41,6 +8,10 @@
   gap: 24px;
   padding: 20px 24px;
   border-radius: 14px;
+}
+
+.guide-list li:first-child {
+  margin-top: -16px;
 }
 
 .guide-list li + li {
@@ -62,17 +33,13 @@
   font-size: 1.4rem;
 }
 
-.guide-list h2 {
-  font-size: 1.4rem;
-}
-
-.guide-list h2 a {
+.guide-list h3 a {
   color: inherit;
   text-decoration: none;
 }
 
 /* The whole row is the link. */
-.guide-list h2 a::after {
+.guide-list h3 a::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -84,14 +51,14 @@
   color: var(--muted);
 }
 
-.guide {
+.docs {
   display: grid;
   grid-template-columns: 236px minmax(0, 720px);
   gap: 72px;
   padding: 40px var(--gutter) 72px 79.5px;
 }
 
-.guide > nav {
+.docs > nav {
   align-self: start;
   position: sticky;
   top: 101px;
@@ -99,7 +66,18 @@
   overflow: auto;
 }
 
-.guide > nav a {
+.docs > nav p {
+  padding: 0 12px 6px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.docs > nav ul + p {
+  margin-top: 18px;
+}
+
+.docs > nav a {
   display: flex;
   align-items: center;
   gap: 11px;
@@ -110,97 +88,73 @@
   text-decoration: none;
 }
 
-.guide > nav a:hover {
+.docs > nav a:hover {
   background: var(--track);
 }
 
-.guide > nav .icon {
+.docs > nav .icon {
   color: var(--accent);
   font-size: 1.2rem;
 }
 
-.guide > nav a[aria-current] {
+.docs > nav a[aria-current] {
   background: var(--track);
   color: var(--heading);
   font-weight: 600;
 }
 
-.guide > nav ul ul {
+.docs > nav ul ul {
   margin: 4px 0 10px 21px;
   border-left: 1px solid var(--divider);
 }
 
-.guide > nav ul ul a {
+.docs > nav ul ul a {
   padding: 3px 10px 3px 16px;
   color: var(--muted);
   font-size: 0.97rem;
   line-height: 21px;
 }
 
-.guide section + section {
+/* The section being read */
+.docs > nav ul ul a[aria-current] {
+  margin-left: -1px;
+  border-left: 2px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  background: none;
+  color: var(--heading);
+  font-weight: 400;
+}
+
+.docs section + section {
   margin-top: 40px;
 }
 
-.guide h2 {
+.docs h2 {
   font-size: 1.65rem;
 }
 
-.guide h2 a {
+.docs h2 a {
   color: inherit;
   text-decoration: none;
 }
 
-.guide h2 a:hover {
+.docs h2 a:hover {
   text-decoration: underline;
   text-decoration-color: var(--accent);
 }
 
-.guide h3 {
+.docs :is(h3, h4, h5, h6) {
   font: 600 1.1rem/1.3 var(--sans);
 }
 
-.guide dt {
+.docs dt {
   margin-top: 12px;
   color: var(--heading);
   font-weight: 600;
 }
 
-.guide dd {
+.docs dd {
   margin-top: 0;
-}
-
-.table {
-  overflow-x: auto;
-  border: 1px solid var(--panel-line);
-  border-radius: var(--radius);
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 1rem;
-  line-height: 1.4;
-}
-
-th,
-td {
-  padding: 10px 16px;
-  text-align: left;
-  vertical-align: top;
-}
-
-th {
-  color: var(--heading);
-  font-weight: 600;
-}
-
-thead {
-  background: var(--track);
-}
-
-tr + tr,
-tbody tr {
-  border-top: 1px solid var(--panel-line);
 }
 
 .pager {
@@ -237,36 +191,98 @@ tbody tr {
   font-weight: 400;
 }
 
+/* Changelog */
+
+[data-slot='history-index'] time {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.releases section + section {
+  margin-top: 40px;
+  padding-top: 36px;
+  border-top: 1px solid var(--divider);
+}
+
+.releases h2 {
+  display: inline-block;
+  margin-right: 10px;
+  font-size: 2rem;
+}
+
+.releases .badge {
+  display: inline-block;
+  margin-right: 4px;
+  vertical-align: 0.35em;
+}
+
+.releases .published {
+  margin-top: 2px;
+  color: var(--muted);
+}
+
+.releases :is(h3, h4, h5, h6) {
+  margin-top: 24px;
+}
+
+.releases summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  color: var(--heading);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.releases summary::-webkit-details-marker {
+  display: none;
+}
+
+.releases summary:hover {
+  color: var(--accent);
+}
+
+.releases summary .icon {
+  color: var(--accent);
+}
+
+.releases [open] summary .icon {
+  rotate: 90deg;
+}
+
+.docs .all {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--divider);
+  font-weight: 600;
+}
+
 @media (max-width: 70.99em) {
-  .page-head .frame {
-    padding-left: var(--gutter);
-  }
-
-  .guide-list {
-    padding-left: 0;
-  }
-
-  .guide {
+  .docs {
     grid-template-columns: 212px minmax(0, 720px);
     gap: 44px;
     padding-left: var(--gutter);
   }
 
-  .guide > nav {
+  .docs > nav {
     margin-left: -12px;
   }
 }
 
-/* Without room for a sidebar, the navigation becomes a table of contents for this guide. */
+/* Without room for a sidebar, the navigation becomes a table of contents for this page. */
 @media (max-width: 59.99em) {
-  .guide {
+  .docs {
     display: block;
     max-width: 780px;
     margin-inline: 0;
     padding-top: 28px;
   }
 
-  .guide > nav {
+  .docs > nav {
     position: static;
     max-height: none;
     margin: 0 0 32px;
@@ -276,37 +292,53 @@ tbody tr {
     background: linear-gradient(var(--panel-top), var(--panel-bottom));
   }
 
-  .guide > nav > ul > li:not(:has(> [aria-current])) {
+  .docs > nav p {
+    padding-top: 6px;
+  }
+
+  .docs > [aria-label='Guides'] > p,
+  .docs > [aria-label='Guides'] > ul > li:not(:has(> [aria-current='page'])) {
     display: none;
   }
 
-  .guide > nav a[aria-current] {
+  .docs > nav a[aria-current] {
     background: none;
   }
 
-  .guide > nav ul ul {
+  .docs > nav ul ul {
     margin: 0 0 4px 21px;
     columns: 15em;
     column-gap: 16px;
   }
 
-  .guide > nav ul ul li {
+  .docs > nav li li {
     break-inside: avoid;
   }
 
-  .guide > nav ul ul a {
+  .docs > nav ul ul a {
+    padding-block: 5px;
+  }
+
+  [data-slot='history-index'] ul {
+    columns: 12em;
+    column-gap: 16px;
+  }
+
+  [data-slot='history-index'] a {
     padding-block: 5px;
   }
 }
 
 @media (max-width: 47.99em) {
-  .page-head .frame {
-    padding-top: 28px;
-    padding-bottom: 26px;
+  /* The dates are also below each version. */
+  [data-slot='history-index'] ul {
+    display: flex;
+    flex-wrap: wrap;
+    columns: auto;
   }
 
-  .guide-list {
-    padding-block: 12px 40px;
+  [data-slot='history-index'] time {
+    display: none;
   }
 
   .guide-list li {
@@ -314,20 +346,16 @@ tbody tr {
     padding: 18px 0;
   }
 
+  .guide-list li:first-child {
+    margin-top: 0;
+    padding-top: 0;
+  }
+
   .guide-list li:hover {
     background: none;
   }
 
-  .guide {
+  .docs {
     padding-bottom: 48px;
-  }
-
-  table {
-    font-size: 0.94rem;
-  }
-
-  th,
-  td {
-    padding: 8px 9px;
   }
 }

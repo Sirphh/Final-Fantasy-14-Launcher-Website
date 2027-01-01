@@ -39,6 +39,26 @@
       2560
     ]
   },
+  "news-dark": {
+    "width": 1868,
+    "height": 957,
+    "widths": [
+      720,
+      1080,
+      1440,
+      1868
+    ]
+  },
+  "news-light": {
+    "width": 1868,
+    "height": 957,
+    "widths": [
+      720,
+      1080,
+      1440,
+      1868
+    ]
+  },
   "settings-appearance-dark": {
     "width": 1552,
     "height": 816,
@@ -121,6 +141,80 @@
       1080,
       1440,
       1800
+    ]
+  },
+  "theme-crimson": {
+    "width": 1440,
+    "height": 675,
+    "widths": [
+      720,
+      1080,
+      1440
+    ]
+  },
+  "theme-dark": {
+    "width": 1440,
+    "height": 675,
+    "widths": [
+      720,
+      1080,
+      1440
+    ]
+  },
+  "theme-deep-blue": {
+    "width": 1440,
+    "height": 675,
+    "widths": [
+      720,
+      1080,
+      1440
+    ]
+  },
+  "theme-emerald-green": {
+    "width": 1440,
+    "height": 675,
+    "widths": [
+      720,
+      1080,
+      1440
+    ]
+  },
+  "theme-oled-black": {
+    "width": 1440,
+    "height": 675,
+    "widths": [
+      720,
+      1080,
+      1440
+    ]
+  },
+  "theme-vibrant-orange": {
+    "width": 1440,
+    "height": 675,
+    "widths": [
+      720,
+      1080,
+      1440
+    ]
+  },
+  "worlds-dark": {
+    "width": 1868,
+    "height": 957,
+    "widths": [
+      720,
+      1080,
+      1440,
+      1868
+    ]
+  },
+  "worlds-light": {
+    "width": 1868,
+    "height": 957,
+    "widths": [
+      720,
+      1080,
+      1440,
+      1868
     ]
   }
 }

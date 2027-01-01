@@ -1,6 +1,6 @@
 import { html } from '../../client/html.js';
 import { command } from '../../client/slots.js';
-import { external } from '../../layout.mjs';
+import { external } from '../../parts.mjs';
 import { screenshot } from '../../pictures.mjs';
 import { links } from '../../site.mjs';
 
@@ -22,7 +22,8 @@ export const steam = {
           <li>In Aethergate, set <b>Game Version</b> to <b>Steam · Full Game</b> or <b>Steam · Free Trial</b>.</li>
           <li>Press <b>Play</b>. Steam starts the game entry with the tool you chose.</li>
         </ol>
-        <p>The native Steam client is preferred, and the Flatpak works too. Aethergate checks all Steam library folders and tells you if only the other entry is installed. It can’t see which license your account has, so it never switches by itself.</p>`,
+        <p>The native Steam client is preferred, and the Flatpak works too. Aethergate checks all Steam library folders and tells you if only the other entry is installed. It can’t see which license your account has, so it never switches by itself.</p>
+        <p>More about Proton and the two Steam clients is in <a href="${root}guides/runtimes/">Configure the runtime</a>.</p>`,
     },
     {
       id: 'engine',
@@ -68,7 +69,15 @@ export const steam = {
           <li>the Aethergate launch hook and bridge for XLM.</li>
         </ul>
         <p>The packages do not contain the companion. ${external(links.signIn, 'Build it from source')}, then open <b>Settings → Setup wizard</b>, choose <b>Integrated sign-in</b>, and select the folder you built. <b>Install components</b> copies the companion and adds the hook and bridge.</p>
+        <p><b>Cancel</b> stops a game update, and the next <b>Play</b> continues it. This needs a companion built from version 1.0.1 or newer.</p>
         <p>With <b>Stay signed in</b>, XIVLauncher.Core remembers your account and keeps the password in your desktop’s keyring. Aethergate stores neither.</p>`,
+    },
+    {
+      id: 'accounts',
+      title: 'Sign out or change accounts',
+      body: html`
+        <p>With integrated sign-in, open the account menu and choose <b>Sign out…</b>. XIVLauncher.Core then forgets the saved account, and the next <b>Play</b> asks for one. To keep the saved account but enter another one each time, choose <b>Ask every time</b> under <b>Settings → Play options → Login</b>.</p>
+        <p>With the other engines, sign out in the window of the launcher that <b>Play</b> opens.</p>`,
     },
     {
       id: 'shortcut',

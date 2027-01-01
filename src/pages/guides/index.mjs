@@ -1,44 +1,73 @@
-// The guides and the layout they share.
+// The guides and the layout they share. To add one, write a file like the others and put it in a group.
 
 import { html, raw } from '../../client/html.js';
 import { icon } from '../../client/slots.js';
+import { pageHead } from '../../parts.mjs';
 import { installation } from './installation.mjs';
 import { interfaces } from './interfaces.mjs';
+import { runtimes } from './runtimes.mjs';
 import { setup } from './setup.mjs';
 import { steam } from './steam.mjs';
 import { troubleshooting } from './troubleshooting.mjs';
 import { updating } from './updating.mjs';
 
-const guides = [installation, setup, interfaces, steam, updating, troubleshooting];
-const description = 'Install Aethergate, set up your account, choose an interface, use it with Steam, keep it up to date, and fix problems.';
+const groups = [
+  { title: 'Get started', text: 'Install Aethergate and choose how you play.', guides: [installation, setup] },
+  { title: 'Play the game', text: 'Connect Aethergate with Steam, Proton, Wine, or XIVLauncher.Core.', guides: [steam, runtimes] },
+  { title: 'Manage Aethergate', text: 'Change the interface, stay up to date, and fix problems.', guides: [interfaces, updating, troubleshooting] },
+];
+const guides = groups.flatMap((group) => group.guides);
 
 const overview = {
   path: 'guides/',
   title: 'Guides',
-  description,
+  description:
+    'Install Aethergate, set up your account, use it with Steam, configure Proton or Wine, switch interfaces, keep it up to date, and fix problems.',
   body: ({ root }) => html`
-    <div class="page-head">
-      <div class="frame">
-        <h1>Guides</h1>
-        <p class="lead">From the first download to playing the game.</p>
-      </div>
-    </div>
+    ${pageHead({ title: 'Guides', lead: 'From the first download to playing the game.' })}
     <div class="frame">
-      <ul class="guide-list">
-        ${guides.map(
-          (guide) => html`
-            <li>
-              ${icon(guide.icon)}
-              <div>
-                <h2><a href="${root}guides/${guide.slug}/">${guide.title}</a></h2>
-                <p>${guide.summary}</p>
-              </div>
-              ${icon('arrow')}
-            </li>`,
-        )}
-      </ul>
+      ${groups.map(
+        (group) => html`
+          <section class="topic">
+            <div>
+              <h2>${group.title}</h2>
+              <p>${group.text}</p>
+            </div>
+            <ul class="guide-list">
+              ${group.guides.map(
+                (guide) => html`
+                  <li>
+                    ${icon(guide.icon)}
+                    <div>
+                      <h3><a href="${root}guides/${guide.slug}/">${guide.title}</a></h3>
+                      <p>${guide.summary}</p>
+                    </div>
+                    ${icon('arrow')}
+                  </li>`,
+              )}
+            </ul>
+          </section>`,
+      )}
     </div>`,
 };
+
+/** Every guide, with the sections of the current one. */
+const navigation = (root, current, sections) => html`
+  <nav aria-label="Guides">
+    ${groups.map(
+      (group) => html`
+        <p>${group.title}</p>
+        <ul>
+          ${group.guides.map(
+            (guide) => html`
+              <li>
+                <a href="${root}guides/${guide.slug}/" ${guide === current && raw('aria-current="page"')}>${icon(guide.icon)}${guide.short}</a>
+                ${guide === current && html`<ul>${sections.map(({ id, title }) => html`<li><a href="#${id}">${title}</a></li>`)}</ul>`}
+              </li>`,
+          )}
+        </ul>`,
+    )}
+  </nav>`;
 
 const page = (guide, i) => ({
   path: `guides/${guide.slug}/`,
@@ -49,25 +78,9 @@ const page = (guide, i) => ({
     const sections = guide.sections(context);
     const [previous, next] = [guides[i - 1], guides[i + 1]];
     return html`
-      <div class="page-head">
-        <div class="frame">
-          <p class="eyebrow"><a href="${root}guides/">Guides</a></p>
-          <h1>${guide.title}</h1>
-          <p class="lead">${guide.summary}</p>
-        </div>
-      </div>
-      <div class="frame guide">
-        <nav aria-label="Guides">
-          <ul>
-            ${guides.map(
-              (other) => html`
-                <li>
-                  <a href="${root}guides/${other.slug}/" ${other === guide && raw('aria-current="page"')}>${icon(other.icon)}${other.short}</a>
-                  ${other === guide && html`<ul>${sections.map(({ id, title }) => html`<li><a href="#${id}">${title}</a></li>`)}</ul>`}
-                </li>`,
-            )}
-          </ul>
-        </nav>
+      ${pageHead({ above: html`<a href="${root}guides/">Guides</a>`, title: guide.title, lead: guide.summary })}
+      <div class="frame docs">
+        ${navigation(root, guide, sections)}
         <article class="prose">
           ${sections.map(({ id, title, body }) => html`<section id="${id}"><h2><a href="#${id}">${title}</a></h2>${body}</section>`)}
           <nav class="pager" aria-label="More guides">

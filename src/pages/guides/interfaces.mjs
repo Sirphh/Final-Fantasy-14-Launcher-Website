@@ -1,6 +1,6 @@
 import { html } from '../../client/html.js';
 import { command } from '../../client/slots.js';
-import { external, slot } from '../../layout.mjs';
+import { external, slot } from '../../parts.mjs';
 import { screenshot } from '../../pictures.mjs';
 import { links } from '../../site.mjs';
 
@@ -10,7 +10,7 @@ export const interfaces = {
   title: 'Choose an interface',
   short: 'Interfaces',
   summary: 'Compare GPUI with the experimental Qt interface and switch between them.',
-  sections: ({ root, release }) => [
+  sections: (context) => [
     {
       id: 'compare',
       title: 'GPUI or Qt',
@@ -41,7 +41,7 @@ export const interfaces = {
           <li>Open <b>Settings → Appearance</b> and find <b>Interface</b>.</li>
           <li>Choose <b>Standard (GPUI)</b> or <b>Qt (experimental)</b>. Aethergate reopens in that interface and remembers it.</li>
         </ol>
-        ${screenshot(root, 'settings-appearance', {
+        ${screenshot(context.root, 'settings-appearance', {
           sizes: '(min-width: 60em) 720px, 94vw',
           alt: 'Appearance settings with eight themes, the interface size, and the choice between Standard (GPUI) and Qt (experimental)',
         })}`,
@@ -51,7 +51,7 @@ export const interfaces = {
       title: 'Try one without switching',
       body: html`
         <p>Start Aethergate with <code>--interface qt</code> or <code>--interface standard</code> to use an interface once. This is the command for the AppImage:</p>
-        ${slot('command-interface', release)}
+        ${slot('command-interface', context)}
         <p>With a DEB or RPM package, use:</p>
         ${command(['ffxiv-native-launcher --interface qt'])}`,
     },

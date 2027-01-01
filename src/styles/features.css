@@ -1,0 +1,229 @@
+/* The Features page. */
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.topics a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 14px;
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--heading);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 22px;
+  text-decoration: none;
+}
+
+.topics a:hover {
+  border-color: var(--accent);
+}
+
+.topics .icon {
+  color: var(--accent);
+  font-size: 1.2rem;
+}
+
+.groups,
+.groups + .next {
+  padding-left: 91.5px;
+}
+
+/* A picture beside the features it shows. The second group is the other way around. */
+.group {
+  display: grid;
+  grid-template:
+    'head head' auto
+    'pictures details' auto
+    'guide details' 1fr / 600px minmax(0, 1fr);
+  gap: 24px 44px;
+  padding-block: 46px;
+}
+
+.group:nth-child(2) {
+  grid-template:
+    'head head' auto
+    'details pictures' auto
+    'details guide' 1fr / minmax(0, 1fr) 600px;
+}
+
+.pictures {
+  grid-area: pictures;
+}
+
+.details {
+  grid-area: details;
+}
+
+.guide {
+  grid-area: guide;
+}
+
+.group + .group {
+  border-top: 1px solid var(--divider);
+}
+
+.group-head {
+  display: grid;
+  grid-area: head;
+  grid-template-columns: auto 1fr;
+  gap: 0 20px;
+}
+
+.group-head .icon {
+  grid-row: span 2;
+  align-self: center;
+  color: var(--accent);
+  font-size: 2.75rem;
+}
+
+.group h2 {
+  font-size: 1.925rem;
+  line-height: 36px;
+}
+
+.group h2 + p {
+  font-size: 1.1125rem;
+  line-height: 26px;
+}
+
+.details {
+  display: grid;
+  align-content: start;
+  gap: 17px 32px;
+}
+
+.details li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: start;
+  gap: 1px 12px;
+  line-height: 1.4;
+}
+
+.details li .icon {
+  grid-row: span 2;
+  margin-top: 4px;
+  color: var(--accent);
+  font-size: 1.05rem;
+}
+
+.details span {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.details code {
+  white-space: nowrap;
+}
+
+/* Pictures above the features. */
+.group.wide {
+  grid-template: 'head' 'pictures' 'details' 'guide' / minmax(0, 1fr);
+}
+
+.wide .pictures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.wide .details {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.gallery {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.gallery .screenshot a {
+  border-radius: 8px;
+}
+
+.groups + .next {
+  padding-bottom: 56px;
+}
+
+@media (max-width: 70.99em) {
+  .groups,
+  .groups + .next {
+    padding-left: var(--gutter);
+  }
+
+  .group {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 24px 32px;
+  }
+
+  .group:nth-child(2) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+}
+
+@media (max-width: 59.99em) {
+  .group,
+  .group:nth-child(2) {
+    grid-template: 'head' 'pictures' 'details' 'guide' / minmax(0, 1fr);
+    padding-block: 36px;
+  }
+
+  .details,
+  .wide .details {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 47.99em) {
+  .topics {
+    gap: 8px;
+  }
+
+  .topics a {
+    padding: 8px 12px;
+  }
+
+  .group-head {
+    gap: 0 14px;
+  }
+
+  .group-head .icon {
+    align-self: start;
+    font-size: 2.2rem;
+  }
+
+  .group h2 {
+    font-size: 1.65rem;
+    line-height: 1.2;
+  }
+
+  .group h2 + p {
+    margin-top: 4px;
+    font-size: 1.0625rem;
+    line-height: 1.45;
+  }
+
+  .details,
+  .wide .details {
+    grid-template-columns: 1fr;
+  }
+
+  .wide .pictures {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 12px;
+  }
+}
