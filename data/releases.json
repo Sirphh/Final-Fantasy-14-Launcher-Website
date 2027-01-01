@@ -1,42 +1,49 @@
 {
   "release": {
-    "version": "1.0.1",
+    "version": "1.1.0",
     "date": "2027-01-01",
-    "url": "https://github.com/Sirphh/Final-Fantasy-14-Launcher/releases/tag/v1.0.1",
+    "url": "https://github.com/Sirphh/Final-Fantasy-14-Launcher/releases/tag/v1.1.0",
     "assets": [
       {
-        "name": "Aethergate-1.0.1-windows-x86_64.exe",
-        "size": 21150208,
-        "url": "https://github.com/Sirphh/Final-Fantasy-14-Launcher/releases/download/v1.0.1/Aethergate-1.0.1-windows-x86_64.exe",
-        "sha256": "e7efd3cf92657751d2ae5a310686e4085cbf884f932217a98f396796e389e330"
+        "name": "Aethergate-1.1.0-windows-x86_64.exe",
+        "size": 21931008,
+        "url": "https://github.com/Sirphh/Final-Fantasy-14-Launcher/releases/download/v1.1.0/Aethergate-1.1.0-windows-x86_64.exe",
+        "sha256": "2dc404fcbe38ec5bf8548eb16a2d93ee6e9d674cbdc22967b6ae4b52b55e6def"
       },
       {
-        "name": "Aethergate-1.0.1-x86_64.AppImage",
-        "size": 41417208,
-        "url": "https://github.com/Sirphh/Final-Fantasy-14-Launcher/releases/download/v1.0.1/Aethergate-1.0.1-x86_64.AppImage",
-        "sha256": "87e021478787adb5aa855e1eb07ab4a5a4a1005dd4f770b44b8806208c54379c"
+        "name": "Aethergate-1.1.0-x86_64.AppImage",
+        "size": 43379192,
+        "url": "https://github.com/Sirphh/Final-Fantasy-14-Launcher/releases/download/v1.1.0/Aethergate-1.1.0-x86_64.AppImage",
+        "sha256": "84b41c5e76799ad9c02e536b5b57b323135da200bfa6da2d90b0a63136885486"
       },
       {
         "name": "SHA256SUMS",
         "size": 392,
-        "url": "https://github.com/Sirphh/Final-Fantasy-14-Launcher/releases/download/v1.0.1/SHA256SUMS",
-        "sha256": "fb2df41d10c18d98841707b8cd6aebba77b492e6d3b101db44964b2dbe8e049c"
+        "url": "https://github.com/Sirphh/Final-Fantasy-14-Launcher/releases/download/v1.1.0/SHA256SUMS",
+        "sha256": "cd19a6634dbb50f08580792628ae18e4691a6ee47978ca8316fb15ee4f2dd5c4"
       },
       {
-        "name": "aethergate-1.0.1-1.x86_64.rpm",
-        "size": 13525584,
-        "url": "https://github.com/Sirphh/Final-Fantasy-14-Launcher/releases/download/v1.0.1/aethergate-1.0.1-1.x86_64.rpm",
-        "sha256": "87c1567a6df771f7ac42a43772f5f1c72fde677f62e3ef1add620d185d28edbd"
+        "name": "aethergate-1.1.0-1.x86_64.rpm",
+        "size": 14446261,
+        "url": "https://github.com/Sirphh/Final-Fantasy-14-Launcher/releases/download/v1.1.0/aethergate-1.1.0-1.x86_64.rpm",
+        "sha256": "87810562bd8f5e038b60b8486f1ba5bc9a9c99c778b1a2f9f4dd6870a4441e8e"
       },
       {
-        "name": "aethergate_1.0.1-1_amd64.deb",
-        "size": 12852636,
-        "url": "https://github.com/Sirphh/Final-Fantasy-14-Launcher/releases/download/v1.0.1/aethergate_1.0.1-1_amd64.deb",
-        "sha256": "2fcf93b1d1cefbb44609d63b2a193b5e8a8693fc714ab81096170530e2776c2d"
+        "name": "aethergate_1.1.0-1_amd64.deb",
+        "size": 13756044,
+        "url": "https://github.com/Sirphh/Final-Fantasy-14-Launcher/releases/download/v1.1.0/aethergate_1.1.0-1_amd64.deb",
+        "sha256": "8c65e442cc7c169168446e18d712d84ae8aba34836774f230c25393208e53c52"
       }
     ]
   },
   "history": [
+    {
+      "version": "1.1.0",
+      "date": "2027-01-01",
+      "url": "https://github.com/Sirphh/Final-Fantasy-14-Launcher/releases/tag/v1.1.0",
+      "isPrerelease": false,
+      "notes": "## [1.1.0] - 2027-01-01\n\nAethergate 1.1.0 replaces the colored themes with artwork. The hue those themes put over everything didn't look all that good, so now you pick a picture and the launcher takes its accent color from it. Your settings carry over.\n\n### Added\n\n- **Seven pictures for Home:** Dawntrail, the Crystarium, Pictomancer, Coerthas, Old Sharlayan, Mare Lamentorum and Kugane. Choose one with the dots on Home or under **Settings → Home artwork**, or let them rotate.\n- **An accent color that follows the artwork.** Play, links, the active tab, selected options and the keyboard focus match the picture on screen, on every page. Your own picture gets a matching color too.\n\n### Changed\n\n- The Dark theme is a neutral dark gray instead of blue, and Play is a flat button in the accent color.\n- **Theme default** shows Dawntrail in every theme, and themes no longer tint the artwork.\n\n### Fixed\n\n- The Qt interface draws the edges of wide boxes more precisely.\n\n### Removed\n\n- The themes Deep Blue, Emerald Green, Vibrant Orange, Amethyst and Crimson. If you use one of them, Aethergate opens in Dark. Light and OLED Black are still there.\n- The Endwalker and Shadowbringers key art. If you chose one of them, you see Old Sharlayan or the Crystarium instead.\n\n**Going back to 1.0.1:** it can't read settings that name one of the new pictures. Choose Dawntrail before you downgrade.\n\n**Full changelog:** [v1.0.1...v1.1.0](https://github.com/Sirphh/Final-Fantasy-14-Launcher/compare/v1.0.1...v1.1.0)\n\n### Downloads\n\n- **Linux:** `Aethergate-1.1.0-x86_64.AppImage`, `aethergate_1.1.0-1_amd64.deb`, `aethergate-1.1.0-1.x86_64.rpm`. Each package contains the standard interface and the experimental Qt interface.\n- **Windows:** `Aethergate-1.1.0-windows-x86_64.exe`\n\nVerify downloads against `SHA256SUMS`."
+    },
     {
       "version": "1.0.1",
       "date": "2027-01-01",

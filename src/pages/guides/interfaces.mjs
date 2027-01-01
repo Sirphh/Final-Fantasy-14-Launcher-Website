@@ -43,7 +43,7 @@ export const interfaces = {
         </ol>
         ${screenshot(context.root, 'settings-appearance', {
           sizes: '(min-width: 60em) 720px, 94vw',
-          alt: 'Appearance settings with eight themes, the interface size, and the choice between Standard (GPUI) and Qt (experimental)',
+          alt: 'Appearance settings with three themes, the interface size, and the choice between Standard (GPUI) and Qt (experimental)',
         })}`,
     },
     {

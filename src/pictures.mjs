@@ -8,7 +8,7 @@ const images = JSON.parse(readFileSync(new URL('../data/images.json', import.met
 /** A screenshot, usually one per theme. The hidden one is lazy, so browsers do not load it. */
 export function screenshot(root, name, { alt, sizes, caption }) {
   const pair = [
-    { file: `${name}-dark`, only: 'only-dark', theme: 'Amethyst' },
+    { file: `${name}-dark`, only: 'only-dark', theme: 'Dark' },
     { file: `${name}-light`, only: 'only-light', theme: 'Light' },
   ];
   const pictures = (images[name] ? [{ file: name }] : pair).map(({ file, only, theme }) => {

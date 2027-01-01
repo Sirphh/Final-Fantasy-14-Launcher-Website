@@ -1,4 +1,130 @@
 {
+  "artwork-coerthas-dark": {
+    "width": 1440,
+    "height": 675,
+    "widths": [
+      720,
+      1080,
+      1440
+    ]
+  },
+  "artwork-coerthas-light": {
+    "width": 1440,
+    "height": 675,
+    "widths": [
+      720,
+      1080,
+      1440
+    ]
+  },
+  "artwork-crystarium-dark": {
+    "width": 1440,
+    "height": 675,
+    "widths": [
+      720,
+      1080,
+      1440
+    ]
+  },
+  "artwork-crystarium-light": {
+    "width": 1440,
+    "height": 675,
+    "widths": [
+      720,
+      1080,
+      1440
+    ]
+  },
+  "artwork-dawntrail-dark": {
+    "width": 1440,
+    "height": 675,
+    "widths": [
+      720,
+      1080,
+      1440
+    ]
+  },
+  "artwork-dawntrail-light": {
+    "width": 1440,
+    "height": 675,
+    "widths": [
+      720,
+      1080,
+      1440
+    ]
+  },
+  "artwork-kugane-dark": {
+    "width": 1440,
+    "height": 675,
+    "widths": [
+      720,
+      1080,
+      1440
+    ]
+  },
+  "artwork-kugane-light": {
+    "width": 1440,
+    "height": 675,
+    "widths": [
+      720,
+      1080,
+      1440
+    ]
+  },
+  "artwork-old-sharlayan-dark": {
+    "width": 1440,
+    "height": 675,
+    "widths": [
+      720,
+      1080,
+      1440
+    ]
+  },
+  "artwork-old-sharlayan-light": {
+    "width": 1440,
+    "height": 675,
+    "widths": [
+      720,
+      1080,
+      1440
+    ]
+  },
+  "artwork-own-dark": {
+    "width": 1440,
+    "height": 675,
+    "widths": [
+      720,
+      1080,
+      1440
+    ]
+  },
+  "artwork-own-light": {
+    "width": 1440,
+    "height": 675,
+    "widths": [
+      720,
+      1080,
+      1440
+    ]
+  },
+  "artwork-pictomancer-dark": {
+    "width": 1440,
+    "height": 675,
+    "widths": [
+      720,
+      1080,
+      1440
+    ]
+  },
+  "artwork-pictomancer-light": {
+    "width": 1440,
+    "height": 675,
+    "widths": [
+      720,
+      1080,
+      1440
+    ]
+  },
   "home-gpui-dark": {
     "width": 2560,
     "height": 1200,
@@ -60,57 +186,75 @@
     ]
   },
   "settings-appearance-dark": {
-    "width": 1552,
-    "height": 816,
+    "width": 1516,
+    "height": 698,
     "widths": [
       720,
       1080,
-      1552
+      1516
     ]
   },
   "settings-appearance-light": {
-    "width": 1552,
-    "height": 816,
+    "width": 1516,
+    "height": 698,
     "widths": [
       720,
       1080,
-      1552
+      1516
+    ]
+  },
+  "settings-artwork-dark": {
+    "width": 1516,
+    "height": 573,
+    "widths": [
+      720,
+      1080,
+      1516
+    ]
+  },
+  "settings-artwork-light": {
+    "width": 1516,
+    "height": 573,
+    "widths": [
+      720,
+      1080,
+      1516
     ]
   },
   "settings-play-dark": {
-    "width": 1552,
-    "height": 952,
+    "width": 1516,
+    "height": 916,
     "widths": [
       720,
       1080,
-      1552
+      1516
     ]
   },
   "settings-play-light": {
-    "width": 1552,
-    "height": 952,
+    "width": 1516,
+    "height": 916,
     "widths": [
       720,
       1080,
-      1552
+      1516
     ]
   },
   "settings-updates-dark": {
-    "width": 1552,
-    "height": 1232,
+    "width": 1516,
+    "height": 1157,
     "widths": [
       720,
       1080,
-      1552
+      1516
     ]
   },
   "settings-updates-light": {
-    "width": 1552,
-    "height": 1232,
+    "width": 1516,
+    "height": 1157,
     "widths": [
       720,
       1080,
-      1552
+      1516
     ]
   },
   "setup-account": {
@@ -141,60 +285,6 @@
       1080,
       1440,
       1800
-    ]
-  },
-  "theme-crimson": {
-    "width": 1440,
-    "height": 675,
-    "widths": [
-      720,
-      1080,
-      1440
-    ]
-  },
-  "theme-dark": {
-    "width": 1440,
-    "height": 675,
-    "widths": [
-      720,
-      1080,
-      1440
-    ]
-  },
-  "theme-deep-blue": {
-    "width": 1440,
-    "height": 675,
-    "widths": [
-      720,
-      1080,
-      1440
-    ]
-  },
-  "theme-emerald-green": {
-    "width": 1440,
-    "height": 675,
-    "widths": [
-      720,
-      1080,
-      1440
-    ]
-  },
-  "theme-oled-black": {
-    "width": 1440,
-    "height": 675,
-    "widths": [
-      720,
-      1080,
-      1440
-    ]
-  },
-  "theme-vibrant-orange": {
-    "width": 1440,
-    "height": 675,
-    "widths": [
-      720,
-      1080,
-      1440
     ]
   },
   "worlds-dark": {

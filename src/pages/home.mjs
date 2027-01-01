@@ -11,9 +11,9 @@ const frontends = [
     label: 'GPUI',
     title: 'GPUI (Default)',
     about: 'The standard interface, built in Rust with GPUI and rendered with Vulkan. Aethergate opens in it by default.',
-    checks: ['Works without Qt', 'Eight themes, custom artwork', 'Recommended for most users'],
+    checks: ['Works without Qt', 'Colors that follow the artwork', 'Recommended for most users'],
     image: 'home-gpui',
-    alt: 'Aethergate Home in the GPUI interface with the {theme} theme: expansion artwork, news, events and the Play button',
+    alt: 'Aethergate Home in the GPUI interface with the {theme} theme: Mare Lamentorum artwork, news, events, and a violet Play button',
   },
   {
     id: 'qt',
@@ -23,7 +23,7 @@ const frontends = [
     about: 'The same pages built with Qt Quick. It has started the game through native Steam, but not every account and launcher has been tried.',
     checks: ['Shares settings and login', 'Adds a session log', 'Switch back at any time'],
     image: 'home-qt',
-    alt: 'Aethergate Home in the experimental Qt interface with the {theme} theme: the same layout with Dawntrail artwork',
+    alt: 'Aethergate Home in the experimental Qt interface with the {theme} theme: the same layout with Dawntrail artwork and its golden accents',
   },
 ];
 
@@ -39,7 +39,7 @@ const features = [
   { section: 'play', icon: 'steam', title: 'Steam Integration', text: 'Start the full game or the free trial from your Steam library.' },
   { section: 'runtimes', icon: 'layers', title: 'Runtime Detection', text: 'Finds Steam, Proton, Wine, XIVLauncher.Core, and your game.' },
   { section: 'updates', icon: 'refresh', title: 'Launcher Updates', text: 'Checks for new versions and verifies them with SHA-256.' },
-  { section: 'appearance', icon: 'palette', title: 'Customizable Themes', text: 'Eight themes, your own artwork, and an adjustable size.' },
+  { section: 'appearance', icon: 'palette', title: 'Artwork Themes', text: 'Pick one of seven pictures, or your own, and the colors follow.' },
 ];
 
 const preview = ({ id, title, about, checks, image, alt }, root) => html`

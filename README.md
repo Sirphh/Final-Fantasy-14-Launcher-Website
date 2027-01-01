@@ -83,13 +83,18 @@ npm run images -- screenshots
 
 | File name | Shows |
 | --- | --- |
-| `home-gpui`, `home-qt` | The Home page of each interface |
+| `home-gpui` | Home in the standard interface, with Mare Lamentorum |
+| `home-qt` | Home in the Qt interface, with Dawntrail |
+| `artwork-dawntrail`, `artwork-crystarium`, `artwork-pictomancer`, `artwork-coerthas`, `artwork-old-sharlayan`, `artwork-kugane` | Home with the other pictures, scaled down to a width of 1440 pixels |
+| `artwork-own` | The same with the crystal of this site as custom artwork |
 | `news`, `worlds` | The News and Worlds pages, cropped to what is below the header |
-| `settings-play`, `settings-appearance`, `settings-updates` | Parts of Settings |
+| `settings-play`, `settings-appearance`, `settings-artwork` | Cards in Settings, cropped to the inside of their border |
+| `settings-updates` | The same, while the previous version offers the new one |
 | `setup-account`, `setup-launcher`, `setup-review` | The setup wizard on a first run. Start the launcher with an empty `XDG_CONFIG_HOME` to see it. |
-| `theme-dark`, `theme-oled-black`, `theme-deep-blue`, `theme-emerald-green`, `theme-vibrant-orange`, `theme-crimson` | The Home page in the other themes, scaled down to a width of 1440 pixels |
 
-The first three rows need two files each: `-dark.png` in the Amethyst theme and `-light.png` in the Light theme. The others need one file, such as `setup-account.png`. Check the descriptions (`alt`) in `src/pages/` afterwards.
+The wizard needs one file for each step, such as `setup-account.png`. All others need two: `-dark.png` in the Dark theme and `-light.png` in the Light theme, with Mare Lamentorum unless the table names another picture. Check the descriptions (`alt`) in `src/pages/` afterwards.
+
+**The pictures on the Features page** are listed in `artworks` in `src/pages/features.mjs`. Their accent colors come from `crates/aethergate-core/src/artwork.rs` in the launcher, and a test compares them with the screenshots. To remove a picture, also delete its files in `src/static/images/` and its entries in `data/images.json`.
 
 **Icons and the picture for link previews** are drawn from the same SVG art as the site. After changing `assets/icon.svg` or `src/art.mjs`, run `npm run icons`. It needs Chrome or Chromium.
 

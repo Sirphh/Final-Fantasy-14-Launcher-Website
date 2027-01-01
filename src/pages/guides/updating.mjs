@@ -17,8 +17,8 @@ export const updating = {
         <p>Aethergate looks for a new stable release on GitHub when it starts. You find the result under <b>Settings → Aethergate updates</b>. Turn off <b>Check on startup</b> to look only when you select <b>Check for Updates</b>. In the standard interface, a dot next to <b>Settings</b> means that a new version is waiting.</p>
         ${screenshot(context.root, 'settings-updates', {
           sizes: '(min-width: 60em) 720px, 94vw',
-          alt: 'Aethergate updates, showing version 1.0.0 with its release notes and a Download AppImage button',
-          caption: 'Aethergate 0.6.0-beta.1 offers the update to 1.0.0.',
+          alt: 'Aethergate updates, showing version 1.1.0 with its release notes and a Download AppImage button',
+          caption: 'Aethergate 1.0.1 offers the update to 1.1.0.',
         })}
         <p>An update always replaces both interfaces and keeps your settings. The <a href="${context.root}changelog/">changelog</a> lists what is new in each version.</p>`,
     },
@@ -59,7 +59,8 @@ export const updating = {
       id: 'older',
       title: 'Go back to an older version',
       body: html`
-        <p>With an AppImage, open the backup. Aethergate shows where it is after an update. For the other formats, get an older package from the ${external(links.releases, 'releases page')}.</p>`,
+        <p>With an AppImage, open the backup. Aethergate shows where it is after an update. For the other formats, get an older package from the ${external(links.releases, 'releases page')}.</p>
+        <p>Before you go back to 1.0.1 or an older version, choose <b>Dawntrail</b> under <b>Settings → Home artwork</b>. Older versions don’t know the newer pictures and report that <b>Settings could not be read</b>. If that has happened already, close Aethergate and delete the line that starts with <code>artwork</code> from <code>~/.config/ffxiv-native-launcher/config.toml</code>.</p>`,
     },
   ],
 };

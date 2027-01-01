@@ -39,7 +39,7 @@ const pictures = [
       <div>
         <p class="eyebrow">A Linux Final Fantasy XIV Launcher</p>
         <h1>${site.name}</h1>
-        <p>Open source and built in Rust, with guided setup, Steam integration, and eight themes.</p>
+        <p>Open source and built in Rust, with guided setup, Steam integration, and artwork themes.</p>
       </div>`,
   },
 ];

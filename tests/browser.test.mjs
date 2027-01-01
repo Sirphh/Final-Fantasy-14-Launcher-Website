@@ -116,6 +116,30 @@ describe('in a browser', { skip: !findBrowser() && 'Chrome or Chromium was not f
       assert.equal(loaded.length, 1);
       assert.match(loaded[0], /home-gpui-light-/);
     });
+
+    test('shows the accent color of each artwork as it is in the screenshot', async () => {
+      /** How much of each picture has the color beside its name. The Play button alone covers 3%. */
+      const shares = () =>
+        Promise.all(
+          [...document.querySelectorAll('.gallery figure')].map(async (figure) => {
+            const [image, dot] = ['img', 'circle'].map((name) => [...figure.querySelectorAll(name)].find((element) => element.checkVisibility()));
+            image.loading = 'eager';
+            await image.decode();
+            const canvas = new OffscreenCanvas(image.naturalWidth, image.naturalHeight).getContext('2d');
+            canvas.drawImage(image, 0, 0);
+            const { data } = canvas.getImageData(0, 0, image.naturalWidth, image.naturalHeight);
+            const color = getComputedStyle(dot).fill.match(/\d+/g).map(Number);
+            let count = 0;
+            for (let i = 0; i < data.length; i += 4) count += color.every((value, channel) => Math.abs(data[i + channel] - value) < 6);
+            return { name: figure.querySelector('figcaption').innerText.trim(), share: (count * 4) / data.length };
+          }),
+        );
+      for (const theme of ['dark', 'light']) {
+        const all = await (await open('features/', { theme })).evaluate(shares);
+        assert.equal(all.length, 8);
+        for (const { name, share } of all) assert.ok(share > 0.02, `${name} (${theme}): ${share}`);
+      }
+    });
   });
 
   describe('app preview', () => {
@@ -488,7 +512,7 @@ describe('in a browser', { skip: !findBrowser() && 'Chrome or Chromium was not f
 
     for (const [target, names] of Object.entries({
       '': ['Home', 'GitHub', 'Switch to light theme', 'Download', 'All downloads', 'gpui', 'See what’s new', 'Choose a package', 'Runtime Detection', 'See all features', 'MIT license'],
-      'features/': ['Setup and runtimes', 'Aethergate Home in the Crimson theme', 'Compare the interfaces', 'Changelog'],
+      'features/': ['Setup and runtimes', 'Kugane as the artwork of Aethergate Home', 'Choose artwork and a theme', 'Compare the interfaces', 'Changelog'],
       'download/': ['What’s new in', 'Download Aethergate-', 'format-appimage', 'Copy', 'AppImage', 'SHA256SUMS', 'Troubleshooting'],
       'guides/': ['Install Aethergate', 'Configure the runtime', 'Troubleshooting'],
       'guides/steam/': ['Steam integration', 'Build it from source', 'Copy', 'Next'],

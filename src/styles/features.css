@@ -63,7 +63,10 @@
 }
 
 .guide {
+  display: flex;
+  flex-wrap: wrap;
   grid-area: guide;
+  gap: 8px 32px;
 }
 
 .group + .group {
@@ -148,6 +151,17 @@
 
 .gallery .screenshot a {
   border-radius: 8px;
+}
+
+/* The accent color of a picture, beside its name */
+.gallery figcaption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gallery figcaption svg {
+  flex: none;
 }
 
 .groups + .next {

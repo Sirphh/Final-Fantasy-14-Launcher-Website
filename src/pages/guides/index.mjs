@@ -3,6 +3,7 @@
 import { html, raw } from '../../client/html.js';
 import { icon } from '../../client/slots.js';
 import { pageHead } from '../../parts.mjs';
+import { artwork } from './artwork.mjs';
 import { installation } from './installation.mjs';
 import { interfaces } from './interfaces.mjs';
 import { runtimes } from './runtimes.mjs';
@@ -14,7 +15,7 @@ import { updating } from './updating.mjs';
 const groups = [
   { title: 'Get started', text: 'Install Aethergate and choose how you play.', guides: [installation, setup] },
   { title: 'Play the game', text: 'Connect Aethergate with Steam, Proton, Wine, or XIVLauncher.Core.', guides: [steam, runtimes] },
-  { title: 'Manage Aethergate', text: 'Change the interface, stay up to date, and fix problems.', guides: [interfaces, updating, troubleshooting] },
+  { title: 'Manage Aethergate', text: 'Change how it looks, stay up to date, and fix problems.', guides: [artwork, interfaces, updating, troubleshooting] },
 ];
 const guides = groups.flatMap((group) => group.guides);
 
@@ -22,7 +23,7 @@ const overview = {
   path: 'guides/',
   title: 'Guides',
   description:
-    'Install Aethergate, set up your account, use it with Steam, configure Proton or Wine, switch interfaces, keep it up to date, and fix problems.',
+    'Install Aethergate, set up your account, use it with Steam, configure Proton or Wine, choose artwork, switch interfaces, stay up to date, and fix problems.',
   body: ({ root }) => html`
     ${pageHead({ title: 'Guides', lead: 'From the first download to playing the game.' })}
     <div class="frame">

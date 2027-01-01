@@ -3,15 +3,19 @@ import { icon } from '../client/slots.js';
 import { linkCard, pageHead } from '../parts.mjs';
 import { screenshot } from '../pictures.mjs';
 
-const themes = [
-  ['theme-dark', 'Dark', 'the default, with blue accents and Dawntrail artwork'],
-  ['home-gpui-light', 'Light', 'cream panels, a golden Play button, and Endwalker artwork'],
-  ['home-gpui-dark', 'Amethyst', 'purple panels and Shadowbringers artwork'],
-  ['theme-oled-black', 'OLED Black', 'pure black with a silver Play button'],
-  ['theme-deep-blue', 'Deep Blue', 'navy panels and Endwalker artwork'],
-  ['theme-emerald-green', 'Emerald Green', 'green panels and Dawntrail artwork'],
-  ['theme-vibrant-orange', 'Vibrant Orange', 'orange accents and Dawntrail artwork'],
-  ['theme-crimson', 'Crimson', 'dark red panels and Shadowbringers artwork'],
+/**
+ * The launcher's pictures in its own order, each with the accent color that the launcher takes from
+ * it in the Dark and in the Light theme. The last one is an example of a picture from the user.
+ */
+const artworks = [
+  ['artwork-dawntrail', 'Dawntrail', '#e0b67b', '#86570f', 'the Warrior of Light in front of waterfalls at sunrise, with golden accents'],
+  ['artwork-crystarium', 'The Crystarium', '#7bc7e0', '#14657a', 'a city of domes under a violet sky, with teal accents'],
+  ['artwork-pictomancer', 'Pictomancer', '#e0b67b', '#86570f', 'a Lalafell with a palette of bright paint, with golden accents'],
+  ['artwork-coerthas', 'Coerthas', '#7ab6e1', '#2671a7', 'dark spires in a frozen landscape, with blue accents'],
+  ['artwork-old-sharlayan', 'Old Sharlayan', '#e8c573', '#886616', 'a city of white domes by the sea, with yellow accents'],
+  ['home-gpui', 'Mare Lamentorum', '#a473e8', '#8847e1', 'a castle on the moon below a blue planet, with violet accents'],
+  ['artwork-kugane', 'Kugane', '#f0b46a', '#9d5e10', 'a castle town lit up at night, with orange accents'],
+  ['artwork-own', 'Your own picture', '#947be0', '#7555d7', 'a crystal above dark mountains, with the same violet as the crystal'],
 ];
 
 const half = '(min-width: 71em) 600px, (min-width: 60em) 54vw, 94vw';
@@ -19,13 +23,18 @@ const column = '(min-width: 71em) 531px, (min-width: 48em) 47vw, 94vw';
 
 const gallery = (root) => html`
   <ul class="gallery">
-    ${themes.map(
-      ([name, title, look]) => html`
+    ${artworks.map(
+      ([name, title, dark, light, look]) => html`
         <li>
           ${screenshot(root, name, {
             sizes: '(min-width: 71em) 257px, (min-width: 48em) 24vw, 47vw',
-            alt: `Aethergate Home in the ${title} theme: ${look}`,
-            caption: title,
+            alt: `${title} as the artwork of Aethergate Home in the {theme} theme: ${look}`,
+            caption: html`
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                <circle class="only-dark" cx="6" cy="6" r="6" fill="${dark}"/>
+                <circle class="only-light" cx="6" cy="6" r="6" fill="${light}"/>
+              </svg>
+              ${title}`,
           })}
         </li>`,
     )}
@@ -53,7 +62,7 @@ const groups = [
       { title: 'Game status', text: 'Manage Game shows the installed build and the compatibility tool that Steam uses for it.' },
       { title: 'Integrity check', text: 'A quick, read-only look at key game files. It does not check every file and repairs nothing.' },
     ],
-    guide: { page: 'guides/setup/', title: 'Set up your account and launcher' },
+    guides: [{ page: 'guides/setup/', title: 'Set up your account and launcher' }],
   },
   {
     id: 'play',
@@ -73,7 +82,7 @@ const groups = [
       { title: 'Out of the way', text: 'Aethergate can close when the game starts, stay open, or minimize and come back afterwards.' },
       { title: 'Quick launch', text: html`Start the game from the desktop menu or with <code>--launch</code>, without opening the window.` },
     ],
-    guide: { page: 'guides/steam/', title: 'Use Aethergate with Steam' },
+    guides: [{ page: 'guides/steam/', title: 'Use Aethergate with Steam' }],
   },
   {
     id: 'lodestone',
@@ -102,17 +111,20 @@ const groups = [
   {
     id: 'appearance',
     icon: 'palette',
-    title: 'Appearance',
-    lead: 'Eight themes, each with matching expansion artwork on Home.',
+    title: 'Artwork and themes',
+    lead: 'Pick a picture for Home, and every page takes its accent color from it.',
     wide: true,
     pictures: gallery,
     features: [
-      { title: 'Home artwork', text: 'Keep the artwork of the theme, choose an expansion, or let all of them take turns.' },
-      { title: 'Your own picture', text: 'Use any PNG or JPEG as the background of Home.' },
+      { title: 'Home artwork', text: 'Choose one of seven pictures, let them take turns, or use your own PNG or JPEG.' },
+      { title: 'Three themes', text: 'Dark, Light, and OLED Black go with every picture.' },
       { title: 'Interface size', text: 'Make everything smaller with a slider, down to 70%.' },
       { title: 'Two interfaces', text: 'Switch between GPUI and the experimental Qt interface in Settings.' },
     ],
-    guide: { page: 'guides/interfaces/', title: 'Compare the interfaces' },
+    guides: [
+      { page: 'guides/artwork/', title: 'Choose artwork and a theme' },
+      { page: 'guides/interfaces/', title: 'Compare the interfaces' },
+    ],
   },
   {
     id: 'updates',
@@ -122,7 +134,7 @@ const groups = [
     pictures: (root) =>
       screenshot(root, 'settings-updates', {
         sizes: half,
-        alt: 'Aethergate updates, showing version 1.0.0 with its release notes and a Download AppImage button',
+        alt: 'Aethergate updates, showing version 1.1.0 with its release notes and a Download AppImage button',
       }),
     features: [
       { title: 'Update checks', text: 'Looks for a new stable release when it starts, or only when you ask.' },
@@ -132,11 +144,11 @@ const groups = [
       { title: 'Launch report', text: 'Copies the details for a bug report, without sign-in data, logs, or command lines.' },
       { title: 'Open source', text: 'Written in Rust and published on GitHub under the MIT license.' },
     ],
-    guide: { page: 'guides/updating/', title: 'Update Aethergate' },
+    guides: [{ page: 'guides/updating/', title: 'Update Aethergate' }],
   },
 ];
 
-const group = ({ id, icon: name, title, lead, wide, pictures, features, guide }, root) => html`
+const group = ({ id, icon: name, title, lead, wide, pictures, features, guides }, root) => html`
   <section class="group ${wide && 'wide'}" id="${id}" aria-labelledby="${id}-title">
     <div class="group-head">
       ${icon(name)}
@@ -150,14 +162,14 @@ const group = ({ id, icon: name, title, lead, wide, pictures, features, guide },
           <li ${feature.id && raw(`id="${feature.id}"`)}>${icon('check')}<strong>${feature.title}</strong> <span>${feature.text}</span></li>`,
       )}
     </ul>
-    ${guide && html`<p class="guide"><a class="onward" href="${root}${guide.page}">${guide.title} ${icon('arrow')}</a></p>`}
+    ${guides && html`<p class="guide">${guides.map((guide) => html`<a class="onward" href="${root}${guide.page}">${guide.title} ${icon('arrow')}</a>`)}</p>`}
   </section>`;
 
 export const features = {
   path: 'features/',
   title: 'Features',
   description:
-    'What Aethergate can do: guided setup, runtime detection, Steam integration, news, world status, character profiles, eight themes, and verified updates.',
+    'What Aethergate can do: guided setup, runtime detection, Steam integration, news, world status, character profiles, artwork themes, and verified updates.',
   body: ({ root }) => html`
     ${pageHead({
       title: 'Features',
